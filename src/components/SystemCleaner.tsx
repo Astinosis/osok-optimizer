@@ -19,16 +19,19 @@ interface JunkScanResult {
 
 interface CleanResult {
   category: string;
-  files_deleted: number;
-  bytes_freed: number;
+  files_quarantined: number;
+  bytes_quarantined: number;
   errors: string[];
+  skipped_protected: number;
 }
 
 interface CleanSummary {
   results: CleanResult[];
-  total_files_deleted: number;
-  total_bytes_freed: number;
+  total_files_quarantined: number;
+  total_bytes_quarantined: number;
   total_errors: number;
+  total_skipped: number;
+  quarantine_location: string;
 }
 
 function formatBytes(bytes: number): string {
@@ -75,9 +78,7 @@ function SystemCleaner() {
         cachePaths: selected.browser_cache
           ? scanResult.browser_cache.map((f) => f.path)
           : [],
-        logPaths: selected.logs
-          ? scanResult.log_files.map((f) => f.path)
-          : [],
+        logPaths: selected.logs ? scanResult.log_files.map((f) => f.path) : [],
         crashPaths: selected.crash_dumps
           ? scanResult.crash_dumps.map((f) => f.path)
           : [],
@@ -128,6 +129,17 @@ function SystemCleaner() {
     <div className="cleaner">
       <h2 className="page-title">System Cleaner</h2>
 
+      {/* Safety banner — make it impossible to miss */}
+      <div className="safety-banner">
+        <span className="safety-icon">🛡</span>
+        <div className="safety-text">
+          <strong>Safe cleaning with 30-day undo.</strong> Files aren't deleted
+          — they're moved to <strong>Quarantine</strong> and kept for 30 days
+          so you can restore anything. Head to the Quarantine page to review,
+          restore, or permanently delete.
+        </div>
+      </div>
+
       <div className="cleaner-actions">
         <button
           className="btn btn-primary"
@@ -142,21 +154,32 @@ function SystemCleaner() {
             onClick={handleClean}
             disabled={cleaning}
           >
-            {cleaning ? "Cleaning..." : "Clean Selected"}
+            {cleaning ? "Moving to Quarantine..." : "Move Selected to Quarantine"}
           </button>
         )}
       </div>
 
       {cleanSummary && (
         <div className="clean-summary">
-          <h3>Clean Complete</h3>
+          <h3>Moved to Quarantine</h3>
           <p>
-            Deleted <strong>{cleanSummary.total_files_deleted}</strong> files,
-            freed <strong>{formatBytes(cleanSummary.total_bytes_freed)}</strong>
+            <strong>{cleanSummary.total_files_quarantined}</strong> files (
+            <strong>
+              {formatBytes(cleanSummary.total_bytes_quarantined)}
+            </strong>
+            ) moved to quarantine. You can restore anything from the{" "}
+            <strong>Quarantine</strong> page for the next 30 days.
           </p>
+          {cleanSummary.total_skipped > 0 && (
+            <p className="skipped-count">
+              {cleanSummary.total_skipped} protected system files skipped
+              (guardrail).
+            </p>
+          )}
           {cleanSummary.total_errors > 0 && (
             <p className="error-count">
-              {cleanSummary.total_errors} files could not be deleted
+              {cleanSummary.total_errors} files could not be moved (likely
+              locked by another process).
             </p>
           )}
         </div>

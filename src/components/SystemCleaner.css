@@ -2,6 +2,42 @@
   max-width: 800px;
 }
 
+.safety-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(46, 204, 113, 0.15) 0%,
+    rgba(46, 204, 113, 0.05) 100%
+  );
+  border: 1px solid rgba(46, 204, 113, 0.4);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.safety-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.safety-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.safety-text strong {
+  color: var(--success);
+}
+
+.skipped-count {
+  color: var(--text-secondary);
+  margin-top: 8px;
+  font-size: 13px;
+}
+
 .cleaner-actions {
   display: flex;
   gap: 12px;

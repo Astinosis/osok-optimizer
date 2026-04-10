@@ -6,6 +6,7 @@ mod harden;
 mod hardening;
 mod net_monitor;
 mod processes;
+mod quarantine;
 mod scanner;
 mod startup;
 mod threat_hunter;
@@ -17,6 +18,7 @@ use harden::{HardenPreview, HardenResult};
 use hardening::{FixResult, SecurityPosture};
 use net_monitor::NetScanResult;
 use processes::{ProcessInfo, StartupItem};
+use quarantine::{PurgeResult, QuarantineEntry, QuarantineStats, RestoreResult};
 use scanner::{JunkScanResult, LargeFile, SystemInfo};
 use startup::{BootOptimizationSummary, StartupEntry, ToggleResult};
 use threat_hunter::{ThreatScanResult, VirusTotalResult};
@@ -172,6 +174,37 @@ fn get_defender_threat_history() -> Vec<ThreatRecord> {
     defender::get_threat_history()
 }
 
+// ── Quarantine ──────────────────────────────────────────────────
+#[tauri::command]
+fn list_quarantine() -> Vec<QuarantineEntry> {
+    quarantine::list_quarantine()
+}
+
+#[tauri::command]
+fn get_quarantine_stats() -> QuarantineStats {
+    quarantine::get_quarantine_stats()
+}
+
+#[tauri::command]
+fn restore_quarantine_entry(id: String) -> RestoreResult {
+    quarantine::restore_entry(&id)
+}
+
+#[tauri::command]
+fn purge_quarantine_entry(id: String) -> Result<(), String> {
+    quarantine::purge_entry(&id)
+}
+
+#[tauri::command]
+fn purge_all_quarantine() -> PurgeResult {
+    quarantine::purge_all()
+}
+
+#[tauri::command]
+fn purge_expired_quarantine() -> PurgeResult {
+    quarantine::purge_expired()
+}
+
 // ── Network Monitor ─────────────────────────────────────────────
 #[tauri::command]
 fn scan_network_connections() -> NetScanResult {
@@ -246,6 +279,13 @@ pub fn run() {
             scan_network_connections,
             // Browser Extension Audit
             scan_browser_extensions,
+            // Quarantine
+            list_quarantine,
+            get_quarantine_stats,
+            restore_quarantine_entry,
+            purge_quarantine_entry,
+            purge_all_quarantine,
+            purge_expired_quarantine,
             // Harden My PC
             preview_harden_actions,
             execute_harden,
