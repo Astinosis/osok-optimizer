@@ -136,6 +136,7 @@ pub fn get_schedule_config() -> ScheduleConfig {
     load_config()
 }
 
+#[allow(dead_code)]
 pub fn save_schedule_config(cfg: ScheduleConfig) -> Result<(), String> {
     save_config(&cfg)
 }
@@ -313,9 +314,7 @@ fn execute_scan(scan_id: &str) -> (u64, String, String) {
                     r.critical_count, r.warning_count, r.monitor_count
                 )
             };
-            let status = if r.critical_count > 0 {
-                "issues_found"
-            } else if r.warning_count > 0 {
+            let status = if r.critical_count > 0 || r.warning_count > 0 {
                 "issues_found"
             } else {
                 "ok"

@@ -131,8 +131,6 @@ pub fn analyze_directory(path: &str) -> Result<DiskAnalysis, String> {
 
     let mut children: Vec<DirectoryEntry> = Vec::new();
     let mut total_size: u64 = 0;
-    let mut total_files: u64 = 0;
-    let mut total_subdirs: u64 = 0;
     let mut truncated = false;
 
     for (child_path, is_dir) in entries {
@@ -141,17 +139,15 @@ pub fn analyze_directory(path: &str) -> Result<DiskAnalysis, String> {
             .map(|n| n.to_string_lossy().to_string())
             .unwrap_or_else(|| "<unknown>".to_string());
 
-        let (size, files, subdirs, was_truncated) = if is_dir {
+        let (size, files, subdirs) = if is_dir {
             let stats = compute_directory_stats(&child_path);
-            total_subdirs += 1;
             if stats.truncated {
                 truncated = true;
             }
-            (stats.total_size, stats.file_count, stats.subdir_count, stats.truncated)
+            (stats.total_size, stats.file_count, stats.subdir_count)
         } else {
             let sz = child_path.metadata().map(|m| m.len()).unwrap_or(0);
-            total_files += 1;
-            (sz, 1, 0, false)
+            (sz, 1, 0)
         };
 
         total_size += size;
@@ -168,8 +164,6 @@ pub fn analyze_directory(path: &str) -> Result<DiskAnalysis, String> {
             percent_of_parent: 0.0, // computed below
             is_system,
         });
-
-        let _ = was_truncated;
     }
 
     // Compute percent of parent
@@ -184,9 +178,9 @@ pub fn analyze_directory(path: &str) -> Result<DiskAnalysis, String> {
     // Sort biggest first
     children.sort_by(|a, b| b.size_bytes.cmp(&a.size_bytes));
 
-    // Roll up files inside subdirs into total_files count too
-    total_files = children.iter().map(|c| c.file_count).sum();
-    total_subdirs = children.iter().map(|c| c.subdir_count).sum::<u64>()
+    // Roll up totals from children
+    let total_files: u64 = children.iter().map(|c| c.file_count).sum();
+    let total_subdirs: u64 = children.iter().map(|c| c.subdir_count).sum::<u64>()
         + children.iter().filter(|c| c.is_directory).count() as u64;
 
     let parent_path = root

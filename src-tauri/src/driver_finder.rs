@@ -62,12 +62,14 @@ pub struct DriverScanResult {
 
 // ── Vendor mapping ────────────────────────────────────────────────
 
+#[cfg(target_os = "windows")]
 struct VendorLink {
     category: &'static str,
     url: &'static str,
     label: &'static str,
 }
 
+#[cfg(target_os = "windows")]
 fn identify_vendor(manufacturer: &str, device_id: &str) -> VendorLink {
     let mfr = manufacturer.to_lowercase();
     let dev = device_id.to_uppercase();
@@ -391,6 +393,7 @@ fn enumerate_windows_drivers() -> Vec<DriverInfo> {
     results
 }
 
+#[cfg(target_os = "windows")]
 fn classify_update_recommendation(
     age_days: Option<i64>,
     is_signed: bool,

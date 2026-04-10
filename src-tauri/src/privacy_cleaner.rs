@@ -83,6 +83,11 @@ pub struct PrivacyBackup {
 
 // ── Privacy settings table ────────────────────────────────────────
 
+// Some fields are documented but not currently consumed. Kept in the
+// struct as the canonical reference for each setting; may be used by
+// future features (e.g. default_value would let us show "restore
+// Windows default" vs "restore previous").
+#[allow(dead_code)]
 struct SettingDef {
     id: &'static str,
     name: &'static str,

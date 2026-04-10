@@ -301,6 +301,7 @@ fn scan_disks_windows() -> Vec<DiskHealth> {
     results
 }
 
+#[cfg(target_os = "windows")]
 fn classify_disk(
     predict_failure: bool,
     ps_health: &str,
@@ -446,6 +447,7 @@ fn not_available_battery() -> BatteryHealth {
     }
 }
 
+#[cfg(target_os = "windows")]
 fn classify_battery(
     health_percent: Option<u8>,
     cycle_count: Option<u64>,
@@ -570,6 +572,7 @@ fn not_available_thermal() -> CpuThermal {
     }
 }
 
+#[cfg(target_os = "windows")]
 fn classify_cpu_thermal(current: Option<f32>) -> (HealthStatus, String, String) {
     match current {
         None => (
@@ -673,6 +676,7 @@ fn not_available_memory_errors() -> MemoryErrors {
     }
 }
 
+#[cfg(target_os = "windows")]
 fn classify_memory_errors(count: u64) -> (HealthStatus, String, String) {
     match count {
         0 => (

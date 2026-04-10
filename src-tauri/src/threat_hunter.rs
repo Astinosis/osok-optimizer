@@ -327,6 +327,7 @@ fn check_signature_windows(path: &str) -> Option<bool> {
 }
 
 fn find_suspicious_scheduled_tasks() -> Vec<SuspiciousEntry> {
+    #[allow(unused_mut)]
     let mut results = Vec::new();
 
     #[cfg(target_os = "windows")]
@@ -406,6 +407,7 @@ fn find_suspicious_scheduled_tasks() -> Vec<SuspiciousEntry> {
 }
 
 fn find_suspicious_persistence() -> Vec<SuspiciousEntry> {
+    #[allow(unused_mut)]
     let mut results = Vec::new();
 
     #[cfg(target_os = "windows")]
@@ -572,6 +574,7 @@ fn get_hosts_path() -> PathBuf {
 }
 
 fn check_dns_config() -> Vec<SuspiciousEntry> {
+    #[allow(unused_mut)]
     let mut results = Vec::new();
 
     #[cfg(target_os = "windows")]

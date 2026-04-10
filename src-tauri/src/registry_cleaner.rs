@@ -301,6 +301,7 @@ fn scan_impl() -> Vec<DeadUninstallEntry> {
     Vec::new()
 }
 
+#[cfg(target_os = "windows")]
 fn classify_entry(
     uninstall_string: &Option<String>,
     install_location: &Option<String>,
@@ -349,6 +350,7 @@ fn classify_entry(
     (None, String::new())
 }
 
+#[cfg(target_os = "windows")]
 fn extract_exe_from_command(cmd: &str) -> Option<PathBuf> {
     let cmd = cmd.trim();
     if cmd.is_empty() {
@@ -487,6 +489,7 @@ fn append_backup_index(new_backups: &[RegistryBackup]) -> Result<(), String> {
     Ok(())
 }
 
+#[cfg(target_os = "windows")]
 fn sanitize_filename(name: &str) -> String {
     name.chars()
         .map(|c| match c {

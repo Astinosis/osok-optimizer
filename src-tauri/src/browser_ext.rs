@@ -185,6 +185,10 @@ fn chromium_user_data(
     linux_name: &str,
     macos_name: &str,
 ) -> Option<PathBuf> {
+    // Suppress unused-parameter warnings for the platforms that don't
+    // consume a given arg — each platform only uses one of them.
+    let _ = (windows_rel, linux_name, macos_name);
+
     #[cfg(target_os = "windows")]
     {
         let local = std::env::var("LOCALAPPDATA").ok()?;
