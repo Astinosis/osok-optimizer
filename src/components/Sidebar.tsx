@@ -10,6 +10,7 @@ type Page =
   | "startup"
   | "cleaner"
   | "browser-cleaner"
+  | "registry-cleaner"
   | "quarantine"
   | "maintenance"
   | "processes"
@@ -31,6 +32,7 @@ const navItems: { id: Page; label: string; icon: string; group?: string }[] = [
   { id: "startup", label: "Startup Optimizer", icon: "🚀" },
   { id: "cleaner", label: "System Cleaner", icon: "🧹" },
   { id: "browser-cleaner", label: "Browser Cleaner", icon: "🍪" },
+  { id: "registry-cleaner", label: "Registry Cleaner", icon: "🗂" },
   { id: "quarantine", label: "Quarantine", icon: "📦" },
   { id: "processes", label: "Process Manager", icon: "⚙" },
   { id: "large-files", label: "Large Files", icon: "📁" },

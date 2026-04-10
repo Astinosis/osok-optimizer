@@ -9,6 +9,7 @@ import DefenderCenter from "./components/DefenderCenter";
 import StartupOptimizer from "./components/StartupOptimizer";
 import SystemCleaner from "./components/SystemCleaner";
 import BrowserCleaner from "./components/BrowserCleaner";
+import RegistryCleaner from "./components/RegistryCleaner";
 import Quarantine from "./components/Quarantine";
 import Maintenance from "./components/Maintenance";
 import ProcessManager from "./components/ProcessManager";
@@ -25,6 +26,7 @@ type Page =
   | "startup"
   | "cleaner"
   | "browser-cleaner"
+  | "registry-cleaner"
   | "quarantine"
   | "maintenance"
   | "processes"
@@ -53,6 +55,8 @@ function App() {
         return <SystemCleaner />;
       case "browser-cleaner":
         return <BrowserCleaner />;
+      case "registry-cleaner":
+        return <RegistryCleaner />;
       case "quarantine":
         return <Quarantine />;
       case "maintenance":

@@ -1,0 +1,348 @@
+.registry-cleaner {
+  max-width: 1000px;
+}
+
+/* ── Intro / honesty banner ─────────────── */
+
+.rc-intro {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.rc-intro p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.rc-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.rc-intro strong {
+  color: var(--text-primary);
+}
+
+.rc-intro code {
+  font-family: monospace;
+  background: var(--bg-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.rc-intro-safety {
+  padding: 8px 12px;
+  background: rgba(46, 204, 113, 0.08);
+  border-left: 2px solid var(--success);
+  border-radius: 4px;
+}
+
+/* ── Stats ──────────────────────────────── */
+
+.rc-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rc-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  gap: 4px;
+}
+
+.rc-stat.total {
+  border-color: var(--accent);
+}
+
+.rc-big {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rc-stat.total .rc-big {
+  color: var(--accent);
+}
+
+.rc-lbl {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── Result & error banners ─────────────── */
+
+.rc-result {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.rc-result.success {
+  background: rgba(46, 204, 113, 0.1);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.rc-result.warning {
+  background: rgba(243, 156, 18, 0.1);
+  border: 1px solid var(--warning);
+  color: var(--text-primary);
+}
+
+.rc-result code {
+  font-family: monospace;
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.rc-error {
+  padding: 10px 14px;
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* ── Action bar ─────────────────────────── */
+
+.rc-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.rc-selected-count {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  min-width: 100px;
+}
+
+.rc-selected-count strong {
+  color: var(--accent);
+}
+
+/* ── Backups panel ──────────────────────── */
+
+.rc-backups {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.rc-backups h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.rc-backups-empty {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.rc-backup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-backup-item {
+  padding: 10px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.rc-backup-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.rc-backup-meta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.rc-backup-path {
+  font-family: monospace;
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-backup-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* ── Entry cards ────────────────────────── */
+
+.rc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.rc-card.selected {
+  border-color: var(--accent);
+}
+
+.rc-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.rc-check {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.rc-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.rc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.rc-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.rc-version {
+  font-size: 11px;
+  font-family: monospace;
+  color: var(--text-secondary);
+}
+
+.rc-hive {
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rc-publisher {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.rc-reason {
+  font-size: 12px;
+  color: var(--warning);
+  font-style: italic;
+}
+
+.rc-expand-hint {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rc-details {
+  padding: 12px 18px 16px 48px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.rc-detail-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  align-items: flex-start;
+}
+
+.rc-detail-label {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 10px;
+  min-width: 120px;
+  flex-shrink: 0;
+}
+
+.rc-detail-value {
+  flex: 1;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.rc-detail-value.mono {
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.rc-detail-value.rc-missing {
+  color: var(--danger);
+}
+
+.empty-icon {
+  font-size: 64px;
+  color: var(--success);
+  margin-bottom: 16px;
+  text-align: center;
+}

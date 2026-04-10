@@ -9,6 +9,7 @@ mod maintenance;
 mod net_monitor;
 mod processes;
 mod quarantine;
+mod registry_cleaner;
 mod scanner;
 mod startup;
 mod threat_hunter;
@@ -16,6 +17,7 @@ mod threat_hunter;
 use browser_cleaner::{BrowserCleanResult, BrowserProfile};
 use browser_ext::ExtensionScanResult;
 use cleaner::CleanSummary;
+use registry_cleaner::{RegistryBackup, RegistryCleanResult, RegistryScanSummary};
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
 use harden::{HardenPreview, HardenResult};
 use hardening::{FixResult, SecurityPosture};
@@ -248,6 +250,22 @@ fn clean_browser_items(paths: Vec<String>) -> BrowserCleanResult {
     browser_cleaner::clean_browser_items(paths)
 }
 
+// ── Registry Cleaner (dead uninstall entries only) ──────────────
+#[tauri::command]
+fn scan_dead_uninstall_entries() -> RegistryScanSummary {
+    registry_cleaner::scan_dead_uninstall_entries()
+}
+
+#[tauri::command]
+fn clean_dead_uninstall_entries(ids: Vec<String>) -> RegistryCleanResult {
+    registry_cleaner::clean_dead_uninstall_entries(ids)
+}
+
+#[tauri::command]
+fn list_registry_backups() -> Vec<RegistryBackup> {
+    registry_cleaner::list_registry_backups()
+}
+
 // ── Harden My PC (one-click orchestrator) ───────────────────────
 #[tauri::command]
 fn preview_harden_actions() -> HardenPreview {
@@ -313,6 +331,10 @@ pub fn run() {
             // Browser Data Cleaner
             scan_browser_data,
             clean_browser_items,
+            // Registry Cleaner
+            scan_dead_uninstall_entries,
+            clean_dead_uninstall_entries,
+            list_registry_backups,
             // Quarantine
             list_quarantine,
             get_quarantine_stats,
