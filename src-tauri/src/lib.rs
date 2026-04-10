@@ -9,6 +9,7 @@ mod harden;
 mod hardening;
 mod maintenance;
 mod net_monitor;
+mod privacy_cleaner;
 mod processes;
 mod quarantine;
 mod registry_cleaner;
@@ -21,6 +22,7 @@ use browser_ext::ExtensionScanResult;
 use cleaner::CleanSummary;
 use disk_analyzer::{DirectoryEntry, DiskAnalysis, DriveInfo};
 use duplicate_finder::{DuplicateCleanResult, DuplicateScanResult};
+use privacy_cleaner::{PrivacyBackup, PrivacyChangeResult, PrivacySummary};
 use registry_cleaner::{RegistryBackup, RegistryCleanResult, RegistryScanSummary};
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
 use harden::{HardenPreview, HardenResult};
@@ -281,6 +283,32 @@ fn quarantine_duplicates(paths: Vec<String>) -> DuplicateCleanResult {
     duplicate_finder::quarantine_duplicates(paths)
 }
 
+// ── Windows Privacy Cleaner ─────────────────────────────────────
+#[tauri::command]
+fn scan_privacy_settings() -> PrivacySummary {
+    privacy_cleaner::scan_privacy_settings()
+}
+
+#[tauri::command]
+fn apply_privacy_setting(setting_id: String) -> PrivacyChangeResult {
+    privacy_cleaner::apply_privacy_setting(&setting_id)
+}
+
+#[tauri::command]
+fn apply_all_privacy_fixes() -> Vec<PrivacyChangeResult> {
+    privacy_cleaner::apply_all_privacy_fixes()
+}
+
+#[tauri::command]
+fn list_privacy_backups() -> Vec<PrivacyBackup> {
+    privacy_cleaner::list_privacy_backups()
+}
+
+#[tauri::command]
+fn revert_privacy_change(backup_id: String) -> Result<(), String> {
+    privacy_cleaner::revert_privacy_change(&backup_id)
+}
+
 // ── Disk Space Analyzer ─────────────────────────────────────────
 #[tauri::command]
 fn list_drives() -> Vec<DriveInfo> {
@@ -377,6 +405,12 @@ pub fn run() {
             list_drives,
             analyze_directory,
             find_biggest_directories,
+            // Privacy Cleaner
+            scan_privacy_settings,
+            apply_privacy_setting,
+            apply_all_privacy_fixes,
+            list_privacy_backups,
+            revert_privacy_change,
             // Quarantine
             list_quarantine,
             get_quarantine_stats,

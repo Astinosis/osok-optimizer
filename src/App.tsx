@@ -12,6 +12,7 @@ import BrowserCleaner from "./components/BrowserCleaner";
 import RegistryCleaner from "./components/RegistryCleaner";
 import DuplicateFinder from "./components/DuplicateFinder";
 import DiskAnalyzer from "./components/DiskAnalyzer";
+import PrivacyCleaner from "./components/PrivacyCleaner";
 import Quarantine from "./components/Quarantine";
 import Maintenance from "./components/Maintenance";
 import ProcessManager from "./components/ProcessManager";
@@ -32,6 +33,7 @@ type Page =
   | "registry-cleaner"
   | "duplicates"
   | "disk-analyzer"
+  | "privacy"
   | "quarantine"
   | "maintenance"
   | "processes"
@@ -67,6 +69,8 @@ function App() {
         return <DuplicateFinder />;
       case "disk-analyzer":
         return <DiskAnalyzer />;
+      case "privacy":
+        return <PrivacyCleaner />;
       case "quarantine":
         return <Quarantine />;
       case "maintenance":

@@ -13,6 +13,7 @@ type Page =
   | "registry-cleaner"
   | "duplicates"
   | "disk-analyzer"
+  | "privacy"
   | "quarantine"
   | "maintenance"
   | "processes"
@@ -31,6 +32,7 @@ const navItems: { id: Page; label: string; icon: string; group?: string }[] = [
   { id: "network", label: "Network Monitor", icon: "🌐" },
   { id: "extensions", label: "Browser Extensions", icon: "🧩" },
   { id: "defender", label: "Defender Center", icon: "🔰" },
+  { id: "privacy", label: "Windows Privacy", icon: "🔐" },
   { id: "maintenance", label: "Maintenance", icon: "🔧", group: "UPKEEP" },
   { id: "startup", label: "Startup Optimizer", icon: "🚀" },
   { id: "cleaner", label: "System Cleaner", icon: "🧹" },
