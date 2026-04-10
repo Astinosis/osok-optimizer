@@ -4,6 +4,7 @@ mod config;
 mod defender;
 mod harden;
 mod hardening;
+mod maintenance;
 mod net_monitor;
 mod processes;
 mod quarantine;
@@ -16,6 +17,7 @@ use cleaner::CleanSummary;
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
 use harden::{HardenPreview, HardenResult};
 use hardening::{FixResult, SecurityPosture};
+use maintenance::MaintenanceSummary;
 use net_monitor::NetScanResult;
 use processes::{ProcessInfo, StartupItem};
 use quarantine::{PurgeResult, QuarantineEntry, QuarantineStats, RestoreResult};
@@ -174,6 +176,22 @@ fn get_defender_threat_history() -> Vec<ThreatRecord> {
     defender::get_threat_history()
 }
 
+// ── Maintenance ─────────────────────────────────────────────────
+#[tauri::command]
+fn get_maintenance_summary() -> MaintenanceSummary {
+    maintenance::get_maintenance_summary()
+}
+
+#[tauri::command]
+fn mark_maintenance_task_completed(task_id: String) -> Result<(), String> {
+    maintenance::mark_task_completed(&task_id)
+}
+
+#[tauri::command]
+fn reset_maintenance_task(task_id: String) -> Result<(), String> {
+    maintenance::reset_task(&task_id)
+}
+
 // ── Quarantine ──────────────────────────────────────────────────
 #[tauri::command]
 fn list_quarantine() -> Vec<QuarantineEntry> {
@@ -286,6 +304,10 @@ pub fn run() {
             purge_quarantine_entry,
             purge_all_quarantine,
             purge_expired_quarantine,
+            // Maintenance
+            get_maintenance_summary,
+            mark_maintenance_task_completed,
+            reset_maintenance_task,
             // Harden My PC
             preview_harden_actions,
             execute_harden,

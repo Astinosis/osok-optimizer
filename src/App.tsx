@@ -9,6 +9,7 @@ import DefenderCenter from "./components/DefenderCenter";
 import StartupOptimizer from "./components/StartupOptimizer";
 import SystemCleaner from "./components/SystemCleaner";
 import Quarantine from "./components/Quarantine";
+import Maintenance from "./components/Maintenance";
 import ProcessManager from "./components/ProcessManager";
 import LargeFileFinder from "./components/LargeFileFinder";
 import "./App.css";
@@ -23,6 +24,7 @@ type Page =
   | "startup"
   | "cleaner"
   | "quarantine"
+  | "maintenance"
   | "processes"
   | "large-files";
 
@@ -49,6 +51,8 @@ function App() {
         return <SystemCleaner />;
       case "quarantine":
         return <Quarantine />;
+      case "maintenance":
+        return <Maintenance />;
       case "processes":
         return <ProcessManager />;
       case "large-files":

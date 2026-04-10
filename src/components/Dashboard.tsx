@@ -20,6 +20,64 @@ interface SystemInfo {
   hostname: string;
 }
 
+interface SecurityCheck {
+  id: string;
+  name: string;
+  status: "Good" | "Warning" | "Critical" | "Unknown";
+  fix_available: boolean;
+  severity: "High" | "Medium" | "Low";
+}
+
+interface SecurityPosture {
+  score: number;
+  grade: string;
+  good_count: number;
+  warning_count: number;
+  critical_count: number;
+  fixable_count: number;
+  checks: SecurityCheck[];
+}
+
+interface DefenderStatus {
+  is_running: boolean;
+  real_time_protection: boolean;
+  signature_age_days: number | null;
+}
+
+interface QuarantineStats {
+  total_entries: number;
+  total_bytes: number;
+}
+
+type MaintenanceStatus = "Ok" | "DueSoon" | "Overdue" | "Unknown";
+
+interface MaintenanceTask {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  why_it_matters: string;
+  how_to_do_it: string;
+  frequency_days: number;
+  days_since_completed: number | null;
+  days_until_due: number | null;
+  status: MaintenanceStatus;
+  auto_detected: boolean;
+  tech_help_recommended: boolean;
+}
+
+interface MaintenanceSummary {
+  total_tasks: number;
+  ok_count: number;
+  due_soon_count: number;
+  overdue_count: number;
+  unknown_count: number;
+  top_overdue: MaintenanceTask[];
+  all_tasks: MaintenanceTask[];
+}
+
+type OverallHealth = "protected" | "warning" | "critical" | "loading";
+
 function formatUptime(seconds: number): string {
   const days = Math.floor(seconds / 86400);
   const hours = Math.floor((seconds % 86400) / 3600);
@@ -27,6 +85,13 @@ function formatUptime(seconds: number): string {
   if (days > 0) return `${days}d ${hours}h ${mins}m`;
   if (hours > 0) return `${hours}h ${mins}m`;
   return `${mins}m`;
+}
+
+function formatBytes(bytes: number): string {
+  if (bytes >= 1073741824) return (bytes / 1073741824).toFixed(1) + " GB";
+  if (bytes >= 1048576) return (bytes / 1048576).toFixed(0) + " MB";
+  if (bytes >= 1024) return (bytes / 1024).toFixed(0) + " KB";
+  return bytes + " B";
 }
 
 function GaugeRing({
@@ -95,7 +160,15 @@ function GaugeRing({
 
 function Dashboard() {
   const [info, setInfo] = useState<SystemInfo | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [posture, setPosture] = useState<SecurityPosture | null>(null);
+  const [defender, setDefender] = useState<DefenderStatus | null>(null);
+  const [quarantine, setQuarantine] = useState<QuarantineStats | null>(null);
+  const [maintenance, setMaintenance] = useState<MaintenanceSummary | null>(
+    null,
+  );
+  const [postureLoading, setPostureLoading] = useState(true);
+  const [defenderLoading, setDefenderLoading] = useState(true);
+  const [markingDone, setMarkingDone] = useState<Set<string>>(new Set());
 
   const fetchInfo = async () => {
     try {
@@ -103,27 +176,315 @@ function Dashboard() {
       setInfo(data);
     } catch (err) {
       console.error("Failed to get system info:", err);
-    } finally {
-      setLoading(false);
     }
+  };
+
+  const fetchSlowData = async () => {
+    // Launch everything in parallel with independent loading states
+    invoke<SecurityPosture>("run_security_posture_check")
+      .then((p) => setPosture(p))
+      .catch((e) => console.error("posture:", e))
+      .finally(() => setPostureLoading(false));
+
+    invoke<DefenderStatus>("get_defender_status")
+      .then((d) => setDefender(d))
+      .catch((e) => console.error("defender:", e))
+      .finally(() => setDefenderLoading(false));
+
+    invoke<QuarantineStats>("get_quarantine_stats")
+      .then((q) => setQuarantine(q))
+      .catch((e) => console.error("quarantine:", e));
+
+    invoke<MaintenanceSummary>("get_maintenance_summary")
+      .then((m) => setMaintenance(m))
+      .catch((e) => console.error("maintenance:", e));
   };
 
   useEffect(() => {
     fetchInfo();
+    fetchSlowData();
     const interval = setInterval(fetchInfo, 3000);
     return () => clearInterval(interval);
   }, []);
 
-  if (loading || !info) {
+  const handleMarkDone = async (taskId: string) => {
+    setMarkingDone((s) => new Set(s).add(taskId));
+    try {
+      await invoke("mark_maintenance_task_completed", { taskId });
+      const updated = await invoke<MaintenanceSummary>(
+        "get_maintenance_summary",
+      );
+      setMaintenance(updated);
+    } catch (err) {
+      console.error("Mark done failed:", err);
+    } finally {
+      setMarkingDone((s) => {
+        const next = new Set(s);
+        next.delete(taskId);
+        return next;
+      });
+    }
+  };
+
+  // Compute overall health status
+  const computeOverallHealth = (): OverallHealth => {
+    if (postureLoading && defenderLoading) return "loading";
+
+    const criticalSecurity =
+      (posture?.critical_count ?? 0) > 0 ||
+      (defender && !defender.real_time_protection);
+    const overdueMaintenance = (maintenance?.overdue_count ?? 0) > 0;
+    const warningSecurity = (posture?.warning_count ?? 0) > 0;
+
+    if (criticalSecurity) return "critical";
+    if (overdueMaintenance || warningSecurity) return "warning";
+    return "protected";
+  };
+
+  const overallHealth = computeOverallHealth();
+
+  // Build plain-English status summary
+  const getHeroText = (): { title: string; subtitle: string } => {
+    switch (overallHealth) {
+      case "loading":
+        return {
+          title: "Checking your system...",
+          subtitle: "Running security and health checks.",
+        };
+      case "protected": {
+        const tasks = maintenance?.total_tasks ?? 0;
+        return {
+          title: "Your PC is Protected and Optimized",
+          subtitle: `Security is in good shape. ${
+            tasks > 0
+              ? `${tasks} maintenance tasks tracked — check the Maintenance page for upcoming items.`
+              : "Run a scan to see your maintenance schedule."
+          }`,
+        };
+      }
+      case "warning": {
+        const items: string[] = [];
+        if ((posture?.warning_count ?? 0) > 0) {
+          items.push(
+            `${posture!.warning_count} security setting${posture!.warning_count === 1 ? "" : "s"} to review`,
+          );
+        }
+        if ((maintenance?.overdue_count ?? 0) > 0) {
+          items.push(
+            `${maintenance!.overdue_count} maintenance task${maintenance!.overdue_count === 1 ? "" : "s"} overdue`,
+          );
+        }
+        return {
+          title: "A Few Things Need Attention",
+          subtitle: items.join(" · "),
+        };
+      }
+      case "critical": {
+        const items: string[] = [];
+        if ((posture?.critical_count ?? 0) > 0) {
+          items.push(
+            `${posture!.critical_count} critical security issue${posture!.critical_count === 1 ? "" : "s"}`,
+          );
+        }
+        if (defender && !defender.real_time_protection) {
+          items.push("Defender real-time protection is OFF");
+        }
+        return {
+          title: "Critical Issues Detected",
+          subtitle: items.join(" · "),
+        };
+      }
+    }
+  };
+
+  const hero = getHeroText();
+
+  if (!info) {
     return <div className="page-loading">Loading system info...</div>;
   }
 
   return (
     <div className="dashboard">
-      <h2 className="page-title">System Dashboard</h2>
+      {/* ── Health Hero ─────────────────────── */}
+      <div className={`health-hero ${overallHealth}`}>
+        <div className="health-hero-icon">
+          {overallHealth === "protected"
+            ? "✓"
+            : overallHealth === "warning"
+              ? "!"
+              : overallHealth === "critical"
+                ? "✗"
+                : "…"}
+        </div>
+        <div className="health-hero-text">
+          <h2>{hero.title}</h2>
+          <p>{hero.subtitle}</p>
+        </div>
+      </div>
 
+      {/* ── Harden My PC (existing) ─────────── */}
       <HardenPanel />
 
+      {/* ── Two-column health report ────────── */}
+      <div className="health-grid">
+        {/* Digital Health Card */}
+        <div className="health-card">
+          <div className="health-card-header">
+            <span className="health-card-icon">🛡</span>
+            <h3>Digital Health</h3>
+          </div>
+
+          <div className="health-card-body">
+            {/* Security score */}
+            <div className="health-row">
+              <span className="health-row-label">Security Score</span>
+              {postureLoading ? (
+                <span className="health-row-value loading">Checking...</span>
+              ) : posture ? (
+                <span
+                  className={`health-row-value grade-${posture.grade.toLowerCase()}`}
+                >
+                  {posture.grade} ({posture.score}/100)
+                </span>
+              ) : (
+                <span className="health-row-value">—</span>
+              )}
+            </div>
+
+            {/* Defender */}
+            <div className="health-row">
+              <span className="health-row-label">Windows Defender</span>
+              {defenderLoading ? (
+                <span className="health-row-value loading">Checking...</span>
+              ) : defender ? (
+                <span
+                  className={`health-row-value ${defender.real_time_protection ? "good" : "critical"}`}
+                >
+                  {defender.real_time_protection ? "Active ✓" : "OFF ✗"}
+                </span>
+              ) : (
+                <span className="health-row-value">—</span>
+              )}
+            </div>
+
+            {/* Signature freshness */}
+            {defender && defender.signature_age_days !== null && (
+              <div className="health-row">
+                <span className="health-row-label">Virus Definitions</span>
+                <span
+                  className={`health-row-value ${defender.signature_age_days <= 1 ? "good" : defender.signature_age_days <= 7 ? "warning" : "critical"}`}
+                >
+                  {defender.signature_age_days} day
+                  {defender.signature_age_days === 1 ? "" : "s"} old
+                </span>
+              </div>
+            )}
+
+            {/* Quarantine */}
+            <div className="health-row">
+              <span className="health-row-label">Quarantine</span>
+              <span className="health-row-value">
+                {quarantine
+                  ? `${quarantine.total_entries} files · ${formatBytes(quarantine.total_bytes)}`
+                  : "—"}
+              </span>
+            </div>
+
+            {/* Fixable issues */}
+            {posture && posture.fixable_count > 0 && (
+              <div className="health-card-footer warning">
+                <strong>{posture.fixable_count}</strong> fixable issue
+                {posture.fixable_count === 1 ? "" : "s"}. Use the{" "}
+                <strong>Harden My PC</strong> button above to fix them
+                all at once.
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Maintenance Card */}
+        <div className="health-card">
+          <div className="health-card-header">
+            <span className="health-card-icon">🔧</span>
+            <h3>Maintenance</h3>
+          </div>
+
+          <div className="health-card-body">
+            {maintenance ? (
+              <>
+                <div className="health-row">
+                  <span className="health-row-label">Tracked Tasks</span>
+                  <span className="health-row-value">
+                    {maintenance.total_tasks}
+                  </span>
+                </div>
+                <div className="health-row">
+                  <span className="health-row-label">Up to date</span>
+                  <span className="health-row-value good">
+                    {maintenance.ok_count}
+                  </span>
+                </div>
+                <div className="health-row">
+                  <span className="health-row-label">Due soon</span>
+                  <span className="health-row-value warning">
+                    {maintenance.due_soon_count}
+                  </span>
+                </div>
+                <div className="health-row">
+                  <span className="health-row-label">Overdue</span>
+                  <span
+                    className={`health-row-value ${maintenance.overdue_count > 0 ? "critical" : ""}`}
+                  >
+                    {maintenance.overdue_count}
+                  </span>
+                </div>
+
+                {maintenance.top_overdue.length > 0 && (
+                  <div className="overdue-tasks">
+                    <div className="overdue-title">Needs attention now:</div>
+                    {maintenance.top_overdue.slice(0, 3).map((task) => (
+                      <div key={task.id} className="overdue-task">
+                        <div className="overdue-task-info">
+                          <div className="overdue-task-name">
+                            {task.title}
+                          </div>
+                          <div className="overdue-task-meta">
+                            {task.days_until_due !== null &&
+                              (task.days_until_due < 0
+                                ? `${Math.abs(task.days_until_due)} days overdue`
+                                : "Due now")}
+                          </div>
+                        </div>
+                        {!task.auto_detected && (
+                          <button
+                            className="mark-done-btn"
+                            onClick={() => handleMarkDone(task.id)}
+                            disabled={markingDone.has(task.id)}
+                            title="Mark this task as completed"
+                          >
+                            {markingDone.has(task.id) ? "..." : "Done"}
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="health-card-footer info">
+                  See the <strong>Maintenance</strong> page for all tasks
+                  and step-by-step instructions.
+                </div>
+              </>
+            ) : (
+              <div className="health-row">
+                <span className="health-row-value loading">Loading...</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* ── System info block ───────────────── */}
       <div className="system-overview">
         <div className="info-card">
           <span className="info-label">Hostname</span>
@@ -145,6 +506,7 @@ function Dashboard() {
         </div>
       </div>
 
+      {/* ── Live gauges ─────────────────────── */}
       <div className="gauges-row">
         <GaugeRing
           value={info.cpu_usage}
@@ -164,6 +526,15 @@ function Dashboard() {
           detail={`${info.free_disk_gb.toFixed(1)} GB free`}
           color={info.disk_percent > 90 ? "var(--danger)" : "var(--warning)"}
         />
+      </div>
+
+      {/* ── Disclaimer footer ───────────────── */}
+      <div className="dashboard-disclaimer">
+        <strong>Heads up:</strong> OSOK Sentinel handles software only. For
+        hardware issues — failing drives, overheating, physical damage — you
+        still need a real tech with real tools and real hands. This tool just
+        makes sure you don't get nickel-and-dimed for software work you could
+        do yourself.
       </div>
     </div>
   );

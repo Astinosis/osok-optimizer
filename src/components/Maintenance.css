@@ -1,0 +1,373 @@
+.maintenance {
+  max-width: 1000px;
+}
+
+.maintenance-intro {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+
+.maintenance-intro p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.maintenance-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.maintenance-intro p em {
+  color: var(--accent);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.maintenance-intro .disclaimer {
+  padding: 10px 14px;
+  background: rgba(108, 92, 231, 0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  margin-top: 12px;
+  color: var(--text-primary);
+}
+
+.maintenance-intro .disclaimer strong {
+  color: var(--accent);
+}
+
+/* ── Stats strip ────────────────────────── */
+
+.m-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.m-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  gap: 4px;
+}
+
+.m-stat.overdue {
+  border-color: var(--danger);
+}
+
+.m-stat.due-soon {
+  border-color: var(--warning);
+}
+
+.m-stat.ok {
+  border-color: var(--success);
+}
+
+.m-big {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.m-stat.overdue .m-big {
+  color: var(--danger);
+}
+
+.m-stat.due-soon .m-big {
+  color: var(--warning);
+}
+
+.m-stat.ok .m-big {
+  color: var(--success);
+}
+
+.m-stat.unknown .m-big {
+  color: var(--text-secondary);
+}
+
+.m-lbl {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── Error banner ───────────────────────── */
+
+.m-error {
+  padding: 12px 16px;
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m-error button {
+  background: none;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ── Filter bar ─────────────────────────── */
+
+.m-filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* ── Task cards ─────────────────────────── */
+
+.m-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.m-card.status-overdue {
+  background: linear-gradient(
+    to right,
+    rgba(231, 76, 60, 0.06),
+    transparent 50%
+  );
+}
+
+.m-card.status-duesoon {
+  background: linear-gradient(
+    to right,
+    rgba(243, 156, 18, 0.04),
+    transparent 50%
+  );
+}
+
+.m-card-main {
+  padding: 16px 20px;
+  cursor: pointer;
+}
+
+.m-card-main:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.m-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.m-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.m-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.m-category {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.m-auto-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  background: rgba(108, 92, 231, 0.15);
+  border-radius: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.m-status {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.m-description {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.m-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.m-meta .expand-hint {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Expanded details ──────────────────── */
+
+.m-details {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.m-detail-section {
+  margin-bottom: 16px;
+}
+
+.m-detail-section h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.m-detail-section p {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.tech-note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(108, 92, 231, 0.08);
+  border: 1px solid rgba(108, 92, 231, 0.3);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.tech-note strong {
+  color: var(--accent);
+}
+
+.auto-note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.m-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn-mark-done {
+  padding: 10px 22px;
+  background: var(--success);
+  border: none;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-mark-done:hover:not(:disabled) {
+  background: #27ae60;
+}
+
+.btn-mark-done:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-reset {
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-reset:hover:not(:disabled) {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
