@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useMode } from "./contexts/ModeContext";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
 import SecurityHardening from "./components/SecurityHardening";
@@ -42,8 +43,20 @@ type Page =
   | "large-files"
   | "about";
 
+// Pages that are hidden in Simple mode. If the user is sitting on one
+// of these when they flip to Simple, we auto-redirect them to the
+// Dashboard so they don't end up on a blank screen.
+const ADVANCED_ONLY_PAGES: Page[] = ["network", "registry-cleaner", "processes"];
+
 function App() {
   const [activePage, setActivePage] = useState<Page>("dashboard");
+  const { isSimple } = useMode();
+
+  useEffect(() => {
+    if (isSimple && ADVANCED_ONLY_PAGES.includes(activePage)) {
+      setActivePage("dashboard");
+    }
+  }, [isSimple, activePage]);
 
   const renderPage = () => {
     switch (activePage) {

@@ -1,0 +1,83 @@
+.tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-bubble {
+  position: absolute;
+  z-index: 1000;
+  width: 280px;
+  padding: 10px 14px;
+  background: #1a1a24;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  font-weight: 400;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  text-align: left;
+  white-space: normal;
+  animation: tooltipFadeIn 0.15s ease-out;
+}
+
+.tooltip-top {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+}
+
+.tooltip-bottom {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+}
+
+.tooltip-left {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 8px;
+}
+
+.tooltip-right {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+}
+
+.tech-term {
+  cursor: help;
+  border-bottom: 1px dotted var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.tooltip-left,
+.tooltip-right {
+  animation: tooltipFadeInSide 0.15s ease-out;
+}
+
+@keyframes tooltipFadeInSide {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

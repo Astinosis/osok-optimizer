@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useMode } from "../contexts/ModeContext";
 import "./StartupOptimizer.css";
 
 interface StartupEntry {
@@ -69,6 +70,7 @@ function formatBootTime(seconds: number): string {
 }
 
 function StartupOptimizer() {
+  const { isSimple } = useMode();
   const [entries, setEntries] = useState<StartupEntry[]>([]);
   const [summary, setSummary] = useState<BootOptimizationSummary | null>(null);
   const [scanning, setScanning] = useState(false);
@@ -348,9 +350,11 @@ function StartupOptimizer() {
                     <span className="bloatware-badge">BLOATWARE</span>
                   )}
                 </div>
-                <div className="entry-command" title={entry.command}>
-                  {entry.command}
-                </div>
+                {!isSimple && (
+                  <div className="entry-command" title={entry.command}>
+                    {entry.command}
+                  </div>
+                )}
                 <div className="entry-meta">
                   <span className="entry-source">{sourceLabel(entry.source)}</span>
                   {entry.publisher && (

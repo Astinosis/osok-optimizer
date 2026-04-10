@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useMode } from "../contexts/ModeContext";
 import "./BrowserExtensions.css";
 
 type RiskLevel = "Low" | "Medium" | "High" | "Critical";
@@ -68,6 +69,7 @@ function browserIcon(browser: string): string {
 }
 
 function BrowserExtensions() {
+  const { isSimple } = useMode();
   const [result, setResult] = useState<ExtensionScanResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState<Filter>("flagged");
@@ -277,7 +279,9 @@ function BrowserExtensions() {
 
                   <div className="ext-meta">
                     <span>Profile: {ext.profile}</span>
-                    <span>ID: {ext.extension_id.substring(0, 16)}...</span>
+                    {!isSimple && (
+                      <span>ID: {ext.extension_id.substring(0, 16)}...</span>
+                    )}
                     <span className="expand-hint">
                       {isExpanded ? "▲ Hide details" : "▼ Show details"}
                     </span>

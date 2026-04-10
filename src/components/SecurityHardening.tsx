@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { Tooltip, TECH_TERMS } from "./shared/Tooltip";
 import "./SecurityHardening.css";
 
 interface SecurityCheck {
@@ -56,6 +57,31 @@ function gradeColor(grade: string): string {
     case "D": return "#e67e22";
     default: return "var(--danger)";
   }
+}
+
+// Look up a plain-English explanation by matching known technical
+// terms inside the check name. If we find a match, wrap the name
+// in a tooltip. If not, render it plain.
+function renderCheckName(name: string) {
+  const lower = name.toLowerCase();
+  const terms = [
+    "uac",
+    "smartscreen",
+    "controlled folder access",
+    "real-time protection",
+    "bitlocker",
+    "firewall",
+    "defender",
+  ];
+  const match = terms.find((t) => lower.includes(t));
+  if (match && TECH_TERMS[match]) {
+    return (
+      <Tooltip text={TECH_TERMS[match]}>
+        <span className="check-name">{name}</span>
+      </Tooltip>
+    );
+  }
+  return <span className="check-name">{name}</span>;
 }
 
 function SecurityHardening() {
@@ -210,7 +236,7 @@ function SecurityHardening() {
 
                   <div className="check-info">
                     <div className="check-header">
-                      <span className="check-name">{check.name}</span>
+                      {renderCheckName(check.name)}
                       <span className={`severity-tag severity-${check.severity.toLowerCase()}`}>
                         {check.severity}
                       </span>

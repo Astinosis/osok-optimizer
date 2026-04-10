@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useMode } from "../contexts/ModeContext";
 import "./ThreatHunter.css";
 
 interface SuspiciousEntry {
@@ -47,6 +48,7 @@ function threatColor(level: string): string {
 }
 
 function ThreatHunter() {
+  const { isSimple } = useMode();
   const [scanResult, setScanResult] = useState<ThreatScanResult | null>(null);
   const [scanning, setScanning] = useState(false);
   const [vtResults, setVtResults] = useState<Map<string, VirusTotalResult>>(
@@ -291,9 +293,11 @@ function ThreatHunter() {
                               {entry.threat_level}
                             </span>
                           </div>
-                          <div className="threat-path" title={entry.path}>
-                            {entry.path}
-                          </div>
+                          {!isSimple && (
+                            <div className="threat-path" title={entry.path}>
+                              {entry.path}
+                            </div>
+                          )}
                           <div className="threat-reason">{entry.reason}</div>
                           {entry.is_signed === false && (
                             <span className="badge-unsigned">UNSIGNED</span>

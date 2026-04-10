@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { useMode } from "../contexts/ModeContext";
 import HardenPanel from "./HardenPanel";
 import "./Dashboard.css";
 
@@ -159,6 +160,7 @@ function GaugeRing({
 }
 
 function Dashboard() {
+  const { isSimple } = useMode();
   const [info, setInfo] = useState<SystemInfo | null>(null);
   const [posture, setPosture] = useState<SecurityPosture | null>(null);
   const [defender, setDefender] = useState<DefenderStatus | null>(null);
@@ -484,27 +486,29 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* ── System info block ───────────────── */}
-      <div className="system-overview">
-        <div className="info-card">
-          <span className="info-label">Hostname</span>
-          <span className="info-value">{info.hostname}</span>
+      {/* ── System info block (Advanced only) ─ */}
+      {!isSimple && (
+        <div className="system-overview">
+          <div className="info-card">
+            <span className="info-label">Hostname</span>
+            <span className="info-value">{info.hostname}</span>
+          </div>
+          <div className="info-card">
+            <span className="info-label">OS</span>
+            <span className="info-value">
+              {info.os_name} {info.os_version}
+            </span>
+          </div>
+          <div className="info-card">
+            <span className="info-label">CPU</span>
+            <span className="info-value">{info.cpu_name}</span>
+          </div>
+          <div className="info-card">
+            <span className="info-label">Uptime</span>
+            <span className="info-value">{formatUptime(info.uptime_seconds)}</span>
+          </div>
         </div>
-        <div className="info-card">
-          <span className="info-label">OS</span>
-          <span className="info-value">
-            {info.os_name} {info.os_version}
-          </span>
-        </div>
-        <div className="info-card">
-          <span className="info-label">CPU</span>
-          <span className="info-value">{info.cpu_name}</span>
-        </div>
-        <div className="info-card">
-          <span className="info-label">Uptime</span>
-          <span className="info-value">{formatUptime(info.uptime_seconds)}</span>
-        </div>
-      </div>
+      )}
 
       {/* ── Live gauges ─────────────────────── */}
       <div className="gauges-row">
