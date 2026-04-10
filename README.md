@@ -58,19 +58,27 @@ We never download, install, or touch driver binaries ourselves.
 
 ## Design principles
 
-1. **Safety first.** Every destructive action is previewed, reversible,
+1. **Never intrusive.** Nothing runs without the user asking for it.
+   Opening the app does nothing visible except paint the UI — no
+   background scans, no PowerShell queries, no filesystem walks, no
+   network calls, no flashing terminals. Every scan, analysis, and
+   destructive action waits for an explicit button click. The **only**
+   popup that ever interrupts the user is a warning about data that
+   could be lost forever (e.g. "permanently delete these files?").
+   Everything else is silent or visible-but-passive in the UI itself.
+2. **Safety first.** Every destructive action is previewed, reversible,
    and logged. Files you "clean" go into quarantine for 30 days, not the
    trash. Registry changes are exported to .reg files before being made.
-2. **Privacy absolute.** Zero telemetry. Zero accounts. Zero cloud sync.
+3. **Privacy absolute.** Zero telemetry. Zero accounts. Zero cloud sync.
    The only network calls are VirusTotal (your API key, your choice)
    and Windows Defender (built into Windows). Everything else is local.
-3. **Novice-friendly by default.** Plain-English summaries and tooltips.
+4. **Novice-friendly by default.** Plain-English summaries and tooltips.
    Technical details hidden behind "Show details" buttons for people
    who want them. Every button answers "what happens if this goes wrong?"
-4. **Actually works.** No placebo features. Every scan has a measurable
+5. **Actually works.** No placebo features. Every scan has a measurable
    or defensible outcome. No "registry cleaner removes 5000 entries for
    zero speed gain" snake oil.
-5. **Honest about scope.** We're a *force-multiplier for Windows Defender*,
+6. **Honest about scope.** We're a *force-multiplier for Windows Defender*,
    not a replacement. We're a *software optimizer*, not a hardware fix.
    We're a *DIY tool*, not a replacement for good techs.
 
