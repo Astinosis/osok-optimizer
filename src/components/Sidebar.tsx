@@ -14,6 +14,7 @@ type Page =
   | "duplicates"
   | "disk-analyzer"
   | "privacy"
+  | "drivers"
   | "quarantine"
   | "maintenance"
   | "processes"
@@ -40,6 +41,7 @@ const navItems: { id: Page; label: string; icon: string; group?: string }[] = [
   { id: "registry-cleaner", label: "Registry Cleaner", icon: "🗂" },
   { id: "duplicates", label: "Duplicate Finder", icon: "📑" },
   { id: "disk-analyzer", label: "Disk Analyzer", icon: "💾" },
+  { id: "drivers", label: "Driver Finder", icon: "🔌" },
   { id: "quarantine", label: "Quarantine", icon: "📦" },
   { id: "processes", label: "Process Manager", icon: "⚙" },
   { id: "large-files", label: "Large Files", icon: "📁" },

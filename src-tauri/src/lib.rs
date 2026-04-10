@@ -4,6 +4,7 @@ mod cleaner;
 mod config;
 mod defender;
 mod disk_analyzer;
+mod driver_finder;
 mod duplicate_finder;
 mod harden;
 mod hardening;
@@ -21,6 +22,7 @@ use browser_cleaner::{BrowserCleanResult, BrowserProfile};
 use browser_ext::ExtensionScanResult;
 use cleaner::CleanSummary;
 use disk_analyzer::{DirectoryEntry, DiskAnalysis, DriveInfo};
+use driver_finder::DriverScanResult;
 use duplicate_finder::{DuplicateCleanResult, DuplicateScanResult};
 use privacy_cleaner::{PrivacyBackup, PrivacyChangeResult, PrivacySummary};
 use registry_cleaner::{RegistryBackup, RegistryCleanResult, RegistryScanSummary};
@@ -283,6 +285,12 @@ fn quarantine_duplicates(paths: Vec<String>) -> DuplicateCleanResult {
     duplicate_finder::quarantine_duplicates(paths)
 }
 
+// ── Driver Finder ───────────────────────────────────────────────
+#[tauri::command]
+fn scan_drivers() -> DriverScanResult {
+    driver_finder::scan_drivers()
+}
+
 // ── Windows Privacy Cleaner ─────────────────────────────────────
 #[tauri::command]
 fn scan_privacy_settings() -> PrivacySummary {
@@ -411,6 +419,8 @@ pub fn run() {
             apply_all_privacy_fixes,
             list_privacy_backups,
             revert_privacy_change,
+            // Driver Finder
+            scan_drivers,
             // Quarantine
             list_quarantine,
             get_quarantine_stats,
