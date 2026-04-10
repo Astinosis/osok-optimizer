@@ -18,6 +18,11 @@ interface HardenPreview {
   high_impact_disables: PlannedAction[];
   total_actions: number;
   warnings: string[];
+  security_checks_total: number;
+  security_checks_passed: number;
+  security_checks_unknown: number;
+  security_checks_not_fixable: number;
+  startup_entries_scanned: number;
 }
 
 interface HardenStepResult {
@@ -60,10 +65,29 @@ function HardenPanel() {
     trigger_defender_scan: true,
   });
 
+  // Per-item opt-out. When the preview loads, EVERY action starts
+  // selected (id NOT in excluded set). User clicks a checkbox to
+  // toggle a specific item's exclusion. This is how you keep Discord
+  // and Steam while still disabling the rest.
+  const [excludedIds, setExcludedIds] = useState<Set<string>>(new Set());
+
+  const toggleExclusion = (id: string) => {
+    setExcludedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
   const openPreview = async () => {
     setMode("loading");
     setError(null);
     setResult(null);
+    setExcludedIds(new Set()); // reset per-item selections on fresh open
     try {
       const p = await invoke<HardenPreview>("preview_harden_actions");
       setPreview(p);
@@ -84,6 +108,7 @@ function HardenPanel() {
         disableBloatware: options.disable_bloatware,
         disableHighImpact: options.disable_high_impact,
         triggerDefenderScan: options.trigger_defender_scan,
+        excludedIds: Array.from(excludedIds),
       });
       setResult(r);
       setMode("result");
@@ -98,44 +123,77 @@ function HardenPanel() {
     setPreview(null);
     setResult(null);
     setError(null);
+    setExcludedIds(new Set());
   };
+
+  // Count how many items would actually run (category checked AND
+  // the individual item is not excluded)
+  const countActiveInList = (list: PlannedAction[]): number =>
+    list.filter((a) => !excludedIds.has(a.id)).length;
 
   const computePlannedCount = (): number => {
     if (!preview) return 0;
     let count = 0;
-    if (options.apply_security_fixes) count += preview.security_fixes.length;
-    if (options.disable_bloatware) count += preview.bloatware_disables.length;
+    if (options.apply_security_fixes)
+      count += countActiveInList(preview.security_fixes);
+    if (options.disable_bloatware)
+      count += countActiveInList(preview.bloatware_disables);
     if (options.disable_high_impact)
-      count += preview.high_impact_disables.length;
+      count += countActiveInList(preview.high_impact_disables);
     return count;
   };
 
+  // Render a section's actions with per-item checkboxes so the user
+  // can keep specific items even when the category is enabled.
+  // emptyMessage is shown instead of "Nothing to do" when the list
+  // is empty — allows each section to give honest diagnostic feedback
+  // about what was actually scanned vs just saying "nothing".
   const renderActionList = (
     actions: PlannedAction[],
     enabled: boolean,
+    emptyMessage: React.ReactNode,
   ) => {
     if (actions.length === 0) {
-      return <div className="action-empty">Nothing to do.</div>;
+      return <div className="action-empty">{emptyMessage}</div>;
     }
     return (
       <ul className={`action-list ${!enabled ? "dimmed" : ""}`}>
-        {actions.map((a) => (
-          <li key={a.id} className="action-item">
-            <span className="action-name">{a.name}</span>
-            <span className="action-desc">{a.description}</span>
-            <div className="action-meta">
-              <span className={`meta-tag severity-${a.severity.toLowerCase()}`}>
-                {a.severity}
-              </span>
-              {a.requires_admin && (
-                <span className="meta-tag admin">Admin required</span>
-              )}
-              {a.reversible && (
-                <span className="meta-tag reversible">Reversible</span>
-              )}
-            </div>
-          </li>
-        ))}
+        {actions.map((a) => {
+          const isExcluded = excludedIds.has(a.id);
+          return (
+            <li
+              key={a.id}
+              className={`action-item ${isExcluded ? "excluded" : ""}`}
+            >
+              <label className="action-checkbox-label">
+                <input
+                  type="checkbox"
+                  checked={!isExcluded}
+                  disabled={!enabled}
+                  onChange={() => toggleExclusion(a.id)}
+                  className="action-checkbox"
+                />
+                <div className="action-item-body">
+                  <span className="action-name">{a.name}</span>
+                  <span className="action-desc">{a.description}</span>
+                  <div className="action-meta">
+                    <span
+                      className={`meta-tag severity-${a.severity.toLowerCase()}`}
+                    >
+                      {a.severity}
+                    </span>
+                    {a.requires_admin && (
+                      <span className="meta-tag admin">Admin required</span>
+                    )}
+                    {a.reversible && (
+                      <span className="meta-tag reversible">Reversible</span>
+                    )}
+                  </div>
+                </div>
+              </label>
+            </li>
+          );
+        })}
       </ul>
     );
   };
@@ -233,6 +291,32 @@ function HardenPanel() {
                   {renderActionList(
                     preview.security_fixes,
                     options.apply_security_fixes,
+                    <>
+                      Scanned{" "}
+                      <strong>{preview.security_checks_total}</strong> security
+                      settings ·{" "}
+                      <strong className="ok">
+                        {preview.security_checks_passed} passing
+                      </strong>
+                      {preview.security_checks_unknown > 0 && (
+                        <>
+                          {" · "}
+                          <strong className="warn">
+                            {preview.security_checks_unknown} couldn't be read
+                          </strong>
+                        </>
+                      )}
+                      {preview.security_checks_not_fixable > 0 && (
+                        <>
+                          {" · "}
+                          {preview.security_checks_not_fixable} need manual
+                          review
+                        </>
+                      )}
+                      . Zero need an automatic fix. If that feels wrong, visit
+                      the <strong>Security Hardening</strong> page to see each
+                      check's exact state.
+                    </>,
                   )}
                 </div>
 
@@ -259,6 +343,16 @@ function HardenPanel() {
                   {renderActionList(
                     preview.bloatware_disables,
                     options.disable_bloatware,
+                    <>
+                      Scanned{" "}
+                      <strong>{preview.startup_entries_scanned}</strong> enabled
+                      startup entries · none matched known Windows 11 bloatware
+                      patterns (Teams, Widgets, Cortana, OneDrive, Edge
+                      auto-run, Xbox services, etc.). If you want to disable
+                      apps that aren't technically bloatware but still slow
+                      boot, check the "High-Impact Startup Items" section
+                      below.
+                    </>,
                   )}
                 </div>
 
@@ -286,6 +380,7 @@ function HardenPanel() {
                   {renderActionList(
                     preview.high_impact_disables,
                     options.disable_high_impact,
+                    <>No high-impact startup items found.</>,
                   )}
                 </div>
 

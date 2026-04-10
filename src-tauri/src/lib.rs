@@ -390,12 +390,14 @@ fn execute_harden(
     disable_bloatware: bool,
     disable_high_impact: bool,
     trigger_defender_scan: bool,
+    excluded_ids: Vec<String>,
 ) -> HardenResult {
     harden::execute_harden(
         apply_security_fixes,
         disable_bloatware,
         disable_high_impact,
         trigger_defender_scan,
+        excluded_ids,
     )
 }
 

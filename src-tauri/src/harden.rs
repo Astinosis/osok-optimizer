@@ -32,6 +32,14 @@ pub struct HardenPreview {
     pub high_impact_disables: Vec<PlannedAction>,
     pub total_actions: usize,
     pub warnings: Vec<String>,
+
+    // Diagnostic counts so the UI can give honest feedback
+    // instead of a vague "Nothing to do" when 0 fixes are needed.
+    pub security_checks_total: usize,       // total checks run
+    pub security_checks_passed: usize,      // checks in Good state
+    pub security_checks_unknown: usize,     // checks where status couldn't be determined
+    pub security_checks_not_fixable: usize, // checks that need manual intervention
+    pub startup_entries_scanned: usize,     // total enabled startup entries
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -62,6 +70,25 @@ pub fn preview_harden_actions() -> HardenPreview {
 
     // ── Security fixes ────────────────────────────────────────────
     let posture = hardening::run_security_posture_check();
+
+    // Diagnostic counts — honest feedback even when 0 fixes needed.
+    let security_checks_total = posture.checks.len();
+    let security_checks_passed = posture
+        .checks
+        .iter()
+        .filter(|c| c.status == hardening::CheckStatus::Good)
+        .count();
+    let security_checks_unknown = posture
+        .checks
+        .iter()
+        .filter(|c| c.status == hardening::CheckStatus::Unknown)
+        .count();
+    let security_checks_not_fixable = posture
+        .checks
+        .iter()
+        .filter(|c| !c.fix_available)
+        .count();
+
     let security_fixes: Vec<PlannedAction> = posture
         .checks
         .iter()
@@ -84,8 +111,21 @@ pub fn preview_harden_actions() -> HardenPreview {
         );
     }
 
+    // If a meaningful chunk of checks came back Unknown, the scan
+    // probably failed — tell the user explicitly rather than letting
+    // the UI claim "nothing to do."
+    if security_checks_unknown >= 3 {
+        warnings.push(format!(
+            "{} security checks couldn't be read (PowerShell query failed or returned \
+             unexpected output). The Security Hardening page has the full per-check \
+             details — start there if something looks off.",
+            security_checks_unknown
+        ));
+    }
+
     // ── Startup bloatware + high-impact ───────────────────────────
     let entries = startup::scan_startup_entries();
+    let startup_entries_scanned = entries.iter().filter(|e| e.enabled).count();
 
     let bloatware_disables: Vec<PlannedAction> = entries
         .iter()
@@ -145,22 +185,36 @@ pub fn preview_harden_actions() -> HardenPreview {
         high_impact_disables,
         total_actions,
         warnings,
+        security_checks_total,
+        security_checks_passed,
+        security_checks_unknown,
+        security_checks_not_fixable,
+        startup_entries_scanned,
     }
 }
 
 /// Execute the harden operation with the given options. Every action
 /// is captured in `steps` with its success state and a human-readable
 /// message, so failures are visible and isolated.
+///
+/// `excluded_ids` lets the user opt specific items out of execution
+/// even when their category checkbox is on. This is how the Review
+/// Actions modal supports per-item "I want to keep this one" toggles
+/// without throwing away the convenient category grouping.
 pub fn execute_harden(
     apply_security_fixes: bool,
     disable_bloatware: bool,
     disable_high_impact: bool,
     trigger_defender_scan: bool,
+    excluded_ids: Vec<String>,
 ) -> HardenResult {
     let started_at = chrono::Local::now()
         .format("%Y-%m-%d %H:%M:%S")
         .to_string();
     let mut steps: Vec<HardenStepResult> = Vec::new();
+
+    // Build a lookup set for O(1) exclusion checks
+    let excluded: std::collections::HashSet<String> = excluded_ids.into_iter().collect();
 
     // ── 1. Apply security fixes ───────────────────────────────────
     if apply_security_fixes {
@@ -170,6 +224,11 @@ pub fn execute_harden(
             .iter()
             .filter(|c| c.fix_available && c.status != hardening::CheckStatus::Good)
         {
+            // Skip any security fix the user unchecked in the preview
+            let fix_action_id = format!("sec_{}", check.id);
+            if excluded.contains(&fix_action_id) || excluded.contains(&check.id) {
+                continue;
+            }
             let result = hardening::apply_fix(&check.id);
             steps.push(HardenStepResult {
                 action_id: check.id.clone(),
@@ -186,6 +245,10 @@ pub fn execute_harden(
         let entries = startup::scan_startup_entries();
         for entry in &entries {
             if !entry.enabled {
+                continue;
+            }
+            // Skip any startup entry the user unchecked
+            if excluded.contains(&entry.id) {
                 continue;
             }
             let should_disable = (disable_bloatware && entry.is_bloatware)
