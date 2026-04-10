@@ -139,13 +139,50 @@ npm install
 npm run tauri dev
 ```
 
-## Build Installer
+## Build Installer (local)
 
 ```bash
 npm run tauri build
 ```
 
 Outputs `.msi` and `.exe` installers to `src-tauri/target/release/bundle/`.
+
+## Build Installer (GitHub Actions — no local toolchain needed)
+
+A GitHub Actions workflow at `.github/workflows/build.yml` builds the
+Windows installer automatically. You don't need to install Rust, Node,
+or C++ Build Tools on your own machine.
+
+**To trigger a build:**
+
+- **Automatic**: every push to `main` or the feature branch triggers a build
+- **Manual**: go to the repo's **Actions** tab → "Build Windows Installer" →
+  click **Run workflow**
+
+**To download the built installers:**
+
+1. Go to the **Actions** tab on GitHub
+2. Click the most recent successful workflow run
+3. Scroll to the bottom — you'll see two downloadable artifacts:
+   - `OSOK-Sentinel-MSI` (recommended — standard Windows installer)
+   - `OSOK-Sentinel-Setup-EXE` (alternative NSIS installer)
+4. Download whichever you prefer and double-click to install
+
+**To cut a versioned Release:**
+
+```bash
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+The workflow detects the version tag and automatically creates a
+GitHub Release with the installers attached, viewable at
+`https://github.com/Astinosis/osok-optimizer/releases`.
+
+**Note**: builds are unsigned, so Windows will show a SmartScreen
+warning the first time users run the installer. They'll need to click
+"More info" → "Run anyway". A code-signing certificate ($75-400/year)
+removes this warning — planned for a future release.
 
 ## Running
 
