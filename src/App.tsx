@@ -3,6 +3,7 @@ import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
 import SecurityHardening from "./components/SecurityHardening";
 import ThreatHunter from "./components/ThreatHunter";
+import NetworkMonitor from "./components/NetworkMonitor";
 import DefenderCenter from "./components/DefenderCenter";
 import StartupOptimizer from "./components/StartupOptimizer";
 import SystemCleaner from "./components/SystemCleaner";
@@ -14,6 +15,7 @@ type Page =
   | "dashboard"
   | "hardening"
   | "threats"
+  | "network"
   | "defender"
   | "startup"
   | "cleaner"
@@ -31,6 +33,8 @@ function App() {
         return <SecurityHardening />;
       case "threats":
         return <ThreatHunter />;
+      case "network":
+        return <NetworkMonitor />;
       case "defender":
         return <DefenderCenter />;
       case "startup":

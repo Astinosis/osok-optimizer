@@ -1,0 +1,383 @@
+.network-monitor {
+  max-width: 1000px;
+}
+
+/* ── Summary Strip ──────────────────────── */
+
+.netmon-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.summary-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 14px;
+  gap: 2px;
+  min-width: 60px;
+}
+
+.metric-big {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.metric-lbl {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.summary-metric.total .metric-big { color: var(--text-primary); }
+.summary-metric.established .metric-big { color: var(--accent); }
+.summary-metric.listening .metric-big { color: var(--text-secondary); }
+.summary-metric.clean .metric-big { color: var(--success); }
+.summary-metric.watch .metric-big { color: #e67e22; }
+.summary-metric.suspicious .metric-big { color: var(--warning); }
+.summary-metric.malicious .metric-big { color: var(--danger); }
+
+.summary-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+  margin: 0 8px;
+}
+
+/* ── Alert Banner ───────────────────────── */
+
+.netmon-alert {
+  padding: 12px 18px;
+  background: rgba(243, 156, 18, 0.1);
+  border: 1px solid rgba(243, 156, 18, 0.3);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.netmon-alert strong {
+  color: var(--danger);
+}
+
+/* ── Toolbar ────────────────────────────── */
+
+.netmon-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.netmon-toolbar .search-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* ── Error Banner ───────────────────────── */
+
+.netmon-error {
+  padding: 10px 14px;
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* ── Connection Cards ───────────────────── */
+
+.conn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conn-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 14px 18px;
+  transition: border-color 0.2s;
+}
+
+.conn-card.threat-malicious {
+  background: linear-gradient(
+    to right,
+    rgba(231, 76, 60, 0.08),
+    transparent 40%
+  );
+}
+
+.conn-card.threat-suspicious {
+  background: linear-gradient(
+    to right,
+    rgba(243, 156, 18, 0.06),
+    transparent 40%
+  );
+}
+
+.conn-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.conn-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.conn-process {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.conn-pid {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: monospace;
+  background: var(--bg-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.conn-threat {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.conn-state {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.conn-state.state-established {
+  background: rgba(46, 204, 113, 0.15);
+  color: var(--success);
+}
+
+.conn-state.state-listen {
+  background: rgba(108, 92, 231, 0.15);
+  color: var(--accent);
+}
+
+.conn-state.state-timewait,
+.conn-state.state-closewait {
+  opacity: 0.7;
+}
+
+.conn-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-family: monospace;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.conn-local {
+  color: var(--text-secondary);
+}
+
+.conn-arrow {
+  color: var(--text-secondary);
+}
+
+.conn-remote {
+  font-weight: 600;
+}
+
+.conn-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.conn-path {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 6px;
+}
+
+.conn-flags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.flag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.flag.signed {
+  background: rgba(46, 204, 113, 0.15);
+  color: var(--success);
+}
+
+.flag.unsigned {
+  background: rgba(231, 76, 60, 0.15);
+  color: var(--danger);
+}
+
+.flag.unknown {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.flag.user-dir {
+  background: rgba(243, 156, 18, 0.15);
+  color: var(--warning);
+}
+
+.conn-reasons {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.conn-reasons li {
+  padding: 2px 0;
+}
+
+.conn-reasons li::before {
+  content: "• ";
+  color: var(--warning);
+}
+
+/* ── VirusTotal Inline Results ──────────── */
+
+.conn-vt {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: 6px;
+  background: var(--bg-hover);
+}
+
+.vt-head {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.vt-counts {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.vt-counts .c-mal { color: var(--danger); }
+.vt-counts .c-sus { color: var(--warning); }
+.vt-counts .c-ok { color: var(--success); }
+
+.vt-link-out {
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.vt-link-out:hover {
+  text-decoration: underline;
+}
+
+/* ── Action Buttons ─────────────────────── */
+
+.conn-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-mini {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-mini:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.vt-btn {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.vt-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: white;
+}
+
+.kill-btn {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.kill-btn:hover:not(:disabled) {
+  background: var(--danger);
+  color: white;
+}
+
+/* ── Footer ─────────────────────────────── */
+
+.netmon-footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+}

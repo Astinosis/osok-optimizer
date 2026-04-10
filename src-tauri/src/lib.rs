@@ -3,6 +3,7 @@ mod config;
 mod defender;
 mod harden;
 mod hardening;
+mod net_monitor;
 mod processes;
 mod scanner;
 mod startup;
@@ -12,6 +13,7 @@ use cleaner::CleanSummary;
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
 use harden::{HardenPreview, HardenResult};
 use hardening::{FixResult, SecurityPosture};
+use net_monitor::NetScanResult;
 use processes::{ProcessInfo, StartupItem};
 use scanner::{JunkScanResult, LargeFile, SystemInfo};
 use startup::{BootOptimizationSummary, StartupEntry, ToggleResult};
@@ -168,6 +170,12 @@ fn get_defender_threat_history() -> Vec<ThreatRecord> {
     defender::get_threat_history()
 }
 
+// ── Network Monitor ─────────────────────────────────────────────
+#[tauri::command]
+fn scan_network_connections() -> NetScanResult {
+    net_monitor::scan_network_connections()
+}
+
 // ── Harden My PC (one-click orchestrator) ───────────────────────
 #[tauri::command]
 fn preview_harden_actions() -> HardenPreview {
@@ -226,6 +234,8 @@ pub fn run() {
             run_defender_offline_scan,
             update_defender_signatures,
             get_defender_threat_history,
+            // Network Monitor
+            scan_network_connections,
             // Harden My PC
             preview_harden_actions,
             execute_harden,

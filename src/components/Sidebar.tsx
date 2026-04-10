@@ -4,6 +4,7 @@ type Page =
   | "dashboard"
   | "hardening"
   | "threats"
+  | "network"
   | "defender"
   | "startup"
   | "cleaner"
@@ -19,6 +20,7 @@ const navItems: { id: Page; label: string; icon: string; group?: string }[] = [
   { id: "dashboard", label: "Dashboard", icon: "📊" },
   { id: "hardening", label: "Security Hardening", icon: "🛡", group: "SECURITY" },
   { id: "threats", label: "Threat Hunter", icon: "🎯" },
+  { id: "network", label: "Network Monitor", icon: "🌐" },
   { id: "defender", label: "Defender Center", icon: "🔰" },
   { id: "startup", label: "Startup Optimizer", icon: "🚀", group: "OPTIMIZATION" },
   { id: "cleaner", label: "System Cleaner", icon: "🧹" },
