@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicksenger/tauri/HEAD/crates/tauri-utils/schema/capability.json",
+  "identifier": "default",
+  "description": "Default capability for OSOK Optimizer",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "shell:allow-open"
+  ]
+}
