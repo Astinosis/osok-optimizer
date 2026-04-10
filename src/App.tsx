@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import { useMode } from "./contexts/ModeContext";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
@@ -16,6 +17,7 @@ import DiskAnalyzer from "./components/DiskAnalyzer";
 import PrivacyCleaner from "./components/PrivacyCleaner";
 import DriverFinder from "./components/DriverFinder";
 import HardwareHealth from "./components/HardwareHealth";
+import Schedule from "./components/Schedule";
 import Quarantine from "./components/Quarantine";
 import Maintenance from "./components/Maintenance";
 import ProcessManager from "./components/ProcessManager";
@@ -39,6 +41,7 @@ type Page =
   | "privacy"
   | "drivers"
   | "hardware-health"
+  | "schedule"
   | "quarantine"
   | "maintenance"
   | "processes"
@@ -59,6 +62,16 @@ function App() {
       setActivePage("dashboard");
     }
   }, [isSimple, activePage]);
+
+  // Run any overdue scheduled scans in the background on startup.
+  // Non-blocking — failures are silent and users can always manually
+  // trigger scans from the Schedule page.
+  useEffect(() => {
+    invoke("run_due_scans").catch((err) => {
+      // Log to console only — don't interrupt the user
+      console.warn("Auto-scan on startup failed:", err);
+    });
+  }, []);
 
   const renderPage = () => {
     switch (activePage) {
@@ -92,6 +105,8 @@ function App() {
         return <DriverFinder />;
       case "hardware-health":
         return <HardwareHealth />;
+      case "schedule":
+        return <Schedule />;
       case "quarantine":
         return <Quarantine />;
       case "maintenance":

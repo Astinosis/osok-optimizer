@@ -1,0 +1,346 @@
+.schedule {
+  max-width: 1000px;
+}
+
+.sched-intro {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.sched-intro p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.sched-intro p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Result banner ──────────────────────── */
+
+.sched-result {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.sched-result.success {
+  background: rgba(46, 204, 113, 0.1);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.sched-result.warning {
+  background: rgba(243, 156, 18, 0.1);
+  border: 1px solid var(--warning);
+  color: var(--text-primary);
+}
+
+.sched-result strong {
+  color: inherit;
+}
+
+/* ── Error ──────────────────────────────── */
+
+.sched-error {
+  padding: 10px 14px;
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.sched-error button {
+  background: none;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ── Action bar ─────────────────────────── */
+
+.sched-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.sched-last-check {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ── Scan cards ─────────────────────────── */
+
+.sched-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.sched-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: border-color 0.2s;
+}
+
+.sched-card.enabled {
+  border-left: 3px solid var(--accent);
+}
+
+.sched-card.disabled {
+  opacity: 0.6;
+}
+
+.sched-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sched-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sched-card-name {
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.sched-status {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sched-card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Toggle switch */
+
+.sched-toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.sched-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.sched-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--border);
+  border-radius: 24px;
+  transition: 0.3s;
+}
+
+.sched-slider::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.sched-toggle input:checked + .sched-slider {
+  background: var(--accent);
+}
+
+.sched-toggle input:checked + .sched-slider::before {
+  transform: translateX(20px);
+}
+
+/* Controls */
+
+.sched-card-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0 0 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.sched-interval-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.sched-interval-control label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.sched-interval-control select {
+  padding: 6px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sched-interval-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Last run info */
+
+.sched-card-last {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sched-last-label {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.sched-last-time {
+  color: var(--text-primary);
+  font-family: monospace;
+}
+
+.sched-last-summary {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ── History section ────────────────────── */
+
+.sched-history {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+
+.sched-history h3 {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+.sched-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sched-history-item {
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border-left: 3px solid var(--border);
+  border-radius: 6px;
+}
+
+.sched-history-item.status-ok {
+  border-left-color: var(--success);
+}
+
+.sched-history-item.status-issues_found {
+  border-left-color: var(--warning);
+}
+
+.sched-history-item.status-error {
+  border-left-color: var(--danger);
+}
+
+.sched-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.sched-history-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.sched-history-status {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sched-history-summary {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.sched-history-meta {
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-family: monospace;
+}

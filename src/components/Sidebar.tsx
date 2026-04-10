@@ -17,6 +17,7 @@ type Page =
   | "privacy"
   | "drivers"
   | "hardware-health"
+  | "schedule"
   | "quarantine"
   | "maintenance"
   | "processes"
@@ -39,6 +40,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: "📊" },
   { id: "hardware-health", label: "Hardware Health", icon: "🩺" },
+  { id: "schedule", label: "Scheduled Scans", icon: "⏰" },
   { id: "hardening", label: "Security Hardening", icon: "🛡", group: "SECURITY" },
   { id: "threats", label: "Threat Hunter", icon: "🎯" },
   { id: "network", label: "Network Monitor", icon: "🌐", advancedOnly: true },

@@ -16,6 +16,7 @@ mod processes;
 mod quarantine;
 mod registry_cleaner;
 mod scanner;
+mod scheduler;
 mod startup;
 mod threat_hunter;
 
@@ -28,6 +29,7 @@ use duplicate_finder::{DuplicateCleanResult, DuplicateScanResult};
 use hardware_health::HardwareHealthReport;
 use privacy_cleaner::{PrivacyBackup, PrivacyChangeResult, PrivacySummary};
 use registry_cleaner::{RegistryBackup, RegistryCleanResult, RegistryScanSummary};
+use scheduler::{DueScanResult, ScanHistoryEntry, ScheduleConfig};
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
 use harden::{HardenPreview, HardenResult};
 use hardening::{FixResult, SecurityPosture};
@@ -299,6 +301,36 @@ fn scan_hardware_health() -> HardwareHealthReport {
     hardware_health::scan_hardware_health()
 }
 
+// ── Scheduler / Auto-scan ───────────────────────────────────────
+#[tauri::command]
+fn get_schedule_config() -> ScheduleConfig {
+    scheduler::get_schedule_config()
+}
+
+#[tauri::command]
+fn update_scan_settings(
+    scan_id: String,
+    enabled: bool,
+    interval_days: u32,
+) -> Result<(), String> {
+    scheduler::update_scan_settings(&scan_id, enabled, interval_days)
+}
+
+#[tauri::command]
+fn get_scan_history() -> Vec<ScanHistoryEntry> {
+    scheduler::get_scan_history()
+}
+
+#[tauri::command]
+fn run_due_scans() -> DueScanResult {
+    scheduler::run_due_scans()
+}
+
+#[tauri::command]
+fn run_scan_now(scan_id: String) -> Result<ScanHistoryEntry, String> {
+    scheduler::run_scan_now(&scan_id)
+}
+
 // ── Windows Privacy Cleaner ─────────────────────────────────────
 #[tauri::command]
 fn scan_privacy_settings() -> PrivacySummary {
@@ -431,6 +463,12 @@ pub fn run() {
             scan_drivers,
             // Hardware Health
             scan_hardware_health,
+            // Scheduler
+            get_schedule_config,
+            update_scan_settings,
+            get_scan_history,
+            run_due_scans,
+            run_scan_now,
             // Quarantine
             list_quarantine,
             get_quarantine_stats,
