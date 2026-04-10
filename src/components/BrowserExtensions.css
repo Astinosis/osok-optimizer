@@ -1,0 +1,357 @@
+.browser-extensions {
+  max-width: 1000px;
+}
+
+/* ── Summary ────────────────────────────── */
+
+.ext-summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ext-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 14px;
+  gap: 2px;
+  min-width: 60px;
+}
+
+.ext-metric-big {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ext-metric-lbl {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ext-metric.total .ext-metric-big {
+  color: var(--text-primary);
+}
+
+.ext-metric.browser-count .ext-metric-big {
+  color: var(--accent);
+}
+
+.ext-metric.low .ext-metric-big {
+  color: var(--success);
+}
+
+.ext-metric.medium .ext-metric-big {
+  color: var(--warning);
+}
+
+.ext-metric.high .ext-metric-big {
+  color: #e67e22;
+}
+
+.ext-metric.critical .ext-metric-big {
+  color: var(--danger);
+}
+
+/* ── Alerts ─────────────────────────────── */
+
+.ext-alert {
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ext-alert.critical-alert {
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid var(--danger);
+  color: var(--text-primary);
+}
+
+.ext-alert.critical-alert strong {
+  color: var(--danger);
+}
+
+.ext-alert.sideload-alert {
+  background: rgba(243, 156, 18, 0.1);
+  border: 1px solid rgba(243, 156, 18, 0.3);
+  color: var(--text-primary);
+}
+
+.ext-alert.sideload-alert strong {
+  color: var(--warning);
+}
+
+/* ── Toolbar ────────────────────────────── */
+
+.ext-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ext-toolbar .search-input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.ext-error {
+  padding: 10px 14px;
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* ── Extension Cards ────────────────────── */
+
+.ext-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ext-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.ext-card.risk-critical {
+  background: linear-gradient(
+    to right,
+    rgba(231, 76, 60, 0.08),
+    transparent 50%
+  );
+}
+
+.ext-card.risk-high {
+  background: linear-gradient(
+    to right,
+    rgba(230, 126, 34, 0.06),
+    transparent 50%
+  );
+}
+
+.ext-main {
+  padding: 14px 18px;
+  cursor: pointer;
+}
+
+.ext-main:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ext-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.browser-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.ext-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ext-version {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.risk-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.status-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.disabled {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+.status-badge.sideloaded {
+  background: rgba(243, 156, 18, 0.15);
+  color: var(--warning);
+}
+
+.ext-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ext-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.expand-hint {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Top Reasons Summary (always visible for high/critical) ──── */
+
+.ext-reasons-summary {
+  list-style: none;
+  padding: 10px 14px;
+  margin: 10px 0 0;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  border-left: 2px solid var(--warning);
+  font-size: 12px;
+}
+
+.ext-reasons-summary li {
+  padding: 2px 0;
+  color: var(--text-primary);
+}
+
+.ext-reasons-summary li::before {
+  content: "⚠ ";
+  color: var(--warning);
+}
+
+.ext-reasons-summary .more-link::before {
+  content: "";
+}
+
+.ext-reasons-summary .more-link {
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* ── Expanded Details ───────────────────── */
+
+.ext-details {
+  padding: 0 18px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.detail-section {
+  margin-top: 14px;
+}
+
+.detail-section h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.reasons-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.reasons-list li {
+  padding: 4px 0 4px 18px;
+  position: relative;
+}
+
+.reasons-list li::before {
+  content: "⚠";
+  position: absolute;
+  left: 0;
+  color: var(--warning);
+}
+
+.perm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.perm-chip {
+  font-size: 11px;
+  padding: 3px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: monospace;
+}
+
+.perm-chip.host-chip {
+  background: rgba(108, 92, 231, 0.1);
+  border-color: rgba(108, 92, 231, 0.3);
+  color: var(--accent);
+}
+
+.detail-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-link {
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.detail-link:hover {
+  text-decoration: underline;
+}
+
+.detail-path {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  word-break: break-all;
+}

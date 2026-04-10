@@ -1,3 +1,4 @@
+mod browser_ext;
 mod cleaner;
 mod config;
 mod defender;
@@ -9,6 +10,7 @@ mod scanner;
 mod startup;
 mod threat_hunter;
 
+use browser_ext::ExtensionScanResult;
 use cleaner::CleanSummary;
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
 use harden::{HardenPreview, HardenResult};
@@ -176,6 +178,12 @@ fn scan_network_connections() -> NetScanResult {
     net_monitor::scan_network_connections()
 }
 
+// ── Browser Extension Audit ─────────────────────────────────────
+#[tauri::command]
+fn scan_browser_extensions() -> ExtensionScanResult {
+    browser_ext::scan_browser_extensions()
+}
+
 // ── Harden My PC (one-click orchestrator) ───────────────────────
 #[tauri::command]
 fn preview_harden_actions() -> HardenPreview {
@@ -236,6 +244,8 @@ pub fn run() {
             get_defender_threat_history,
             // Network Monitor
             scan_network_connections,
+            // Browser Extension Audit
+            scan_browser_extensions,
             // Harden My PC
             preview_harden_actions,
             execute_harden,
