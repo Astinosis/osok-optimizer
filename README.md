@@ -6,6 +6,18 @@ Runs on Windows (primary), with read-only fallbacks for macOS and Linux.
 Built with Tauri v2, React, and Rust. Zero telemetry, zero accounts,
 zero cloud anything. Everything stays on your machine.
 
+## Free forever. Free means free.
+
+OSOK Sentinel is **free for everyone**, no strings attached. No "Pro
+upgrade" nag screens. No feature gating. No data selling. No affiliate
+bloatware bundling. If you're comparing it to CCleaner / Malwarebytes /
+Glary Utilities and wondering where the catch is — there isn't one.
+
+**If you already support me through any of my other paid tiers, consider
+this a thank-you.** You're making it possible to build tools like this
+and keep them free for everyone. The least I can do is help protect your
+PC properly in return.
+
 ---
 
 ## What this is (and isn't)

@@ -3,6 +3,7 @@ mod browser_ext;
 mod cleaner;
 mod config;
 mod defender;
+mod disk_analyzer;
 mod duplicate_finder;
 mod harden;
 mod hardening;
@@ -18,6 +19,7 @@ mod threat_hunter;
 use browser_cleaner::{BrowserCleanResult, BrowserProfile};
 use browser_ext::ExtensionScanResult;
 use cleaner::CleanSummary;
+use disk_analyzer::{DirectoryEntry, DiskAnalysis, DriveInfo};
 use duplicate_finder::{DuplicateCleanResult, DuplicateScanResult};
 use registry_cleaner::{RegistryBackup, RegistryCleanResult, RegistryScanSummary};
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
@@ -279,6 +281,26 @@ fn quarantine_duplicates(paths: Vec<String>) -> DuplicateCleanResult {
     duplicate_finder::quarantine_duplicates(paths)
 }
 
+// ── Disk Space Analyzer ─────────────────────────────────────────
+#[tauri::command]
+fn list_drives() -> Vec<DriveInfo> {
+    disk_analyzer::list_drives()
+}
+
+#[tauri::command]
+fn analyze_directory(path: String) -> Result<DiskAnalysis, String> {
+    disk_analyzer::analyze_directory(&path)
+}
+
+#[tauri::command]
+fn find_biggest_directories(
+    root: String,
+    max_depth: usize,
+    limit: usize,
+) -> Vec<DirectoryEntry> {
+    disk_analyzer::find_biggest_directories(&root, max_depth, limit)
+}
+
 // ── Harden My PC (one-click orchestrator) ───────────────────────
 #[tauri::command]
 fn preview_harden_actions() -> HardenPreview {
@@ -351,6 +373,10 @@ pub fn run() {
             // Duplicate Finder
             scan_duplicates,
             quarantine_duplicates,
+            // Disk Analyzer
+            list_drives,
+            analyze_directory,
+            find_biggest_directories,
             // Quarantine
             list_quarantine,
             get_quarantine_stats,

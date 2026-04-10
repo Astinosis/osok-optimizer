@@ -11,10 +11,12 @@ import SystemCleaner from "./components/SystemCleaner";
 import BrowserCleaner from "./components/BrowserCleaner";
 import RegistryCleaner from "./components/RegistryCleaner";
 import DuplicateFinder from "./components/DuplicateFinder";
+import DiskAnalyzer from "./components/DiskAnalyzer";
 import Quarantine from "./components/Quarantine";
 import Maintenance from "./components/Maintenance";
 import ProcessManager from "./components/ProcessManager";
 import LargeFileFinder from "./components/LargeFileFinder";
+import About from "./components/About";
 import "./App.css";
 
 type Page =
@@ -29,10 +31,12 @@ type Page =
   | "browser-cleaner"
   | "registry-cleaner"
   | "duplicates"
+  | "disk-analyzer"
   | "quarantine"
   | "maintenance"
   | "processes"
-  | "large-files";
+  | "large-files"
+  | "about";
 
 function App() {
   const [activePage, setActivePage] = useState<Page>("dashboard");
@@ -61,6 +65,8 @@ function App() {
         return <RegistryCleaner />;
       case "duplicates":
         return <DuplicateFinder />;
+      case "disk-analyzer":
+        return <DiskAnalyzer />;
       case "quarantine":
         return <Quarantine />;
       case "maintenance":
@@ -69,6 +75,8 @@ function App() {
         return <ProcessManager />;
       case "large-files":
         return <LargeFileFinder />;
+      case "about":
+        return <About />;
     }
   };
 
