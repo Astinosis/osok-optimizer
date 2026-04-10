@@ -13,6 +13,7 @@
 // user explicitly triggers a kill on the owning process.
 
 use serde::{Deserialize, Serialize};
+#[cfg(target_os = "windows")]
 use std::collections::HashMap;
 use std::net::IpAddr;
 
@@ -440,6 +441,7 @@ fn score_connection(
     (ConnectionThreat::Clean, reasons)
 }
 
+#[cfg(target_os = "windows")]
 fn threat_order(t: &ConnectionThreat) -> u8 {
     match t {
         ConnectionThreat::Malicious => 0,
@@ -474,6 +476,7 @@ fn is_private_ip(ip: &str) -> bool {
     }
 }
 
+#[cfg(target_os = "windows")]
 fn is_user_writable_location(path: &str) -> bool {
     let lower = path.to_lowercase().replace('/', "\\");
 

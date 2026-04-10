@@ -210,7 +210,7 @@ fn identify_vendor(manufacturer: &str, device_id: &str) -> VendorLink {
 // ── Public API ────────────────────────────────────────────────────
 
 pub fn scan_drivers() -> DriverScanResult {
-    let drivers = {
+    let drivers: Vec<DriverInfo> = {
         #[cfg(target_os = "windows")]
         {
             enumerate_windows_drivers()

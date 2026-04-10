@@ -103,7 +103,7 @@ pub struct HardwareHealthReport {
 // ── Public API ────────────────────────────────────────────────────
 
 pub fn scan_hardware_health() -> HardwareHealthReport {
-    let disks = {
+    let disks: Vec<DiskHealth> = {
         #[cfg(target_os = "windows")]
         {
             scan_disks_windows()

@@ -199,8 +199,8 @@ pub fn clean_browser_items(paths: Vec<String>) -> BrowserCleanResult {
 
 fn get_running_browser_names() -> Vec<String> {
     use sysinfo::System;
-    let mut sys = System::new_all();
-    sys.refresh_processes();
+    // System::new_all() already refreshes all system info including processes
+    let sys = System::new_all();
 
     let mut names: Vec<String> = sys
         .processes()
