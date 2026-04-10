@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useMode } from "../contexts/ModeContext";
 import "./BrowserExtensions.css";
@@ -102,9 +102,8 @@ function BrowserExtensions() {
     });
   };
 
-  useEffect(() => {
-    runScan();
-  }, []);
+  // No auto-scan on mount — walks all browser profile directories.
+  // User clicks "Scan Extensions" when they want a report.
 
   const filtered = result
     ? result.extensions.filter((ext) => {

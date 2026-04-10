@@ -60,7 +60,7 @@ pub fn get_defender_status() -> DefenderStatus {
 pub fn run_quick_scan() -> ScanOperation {
     #[cfg(target_os = "windows")]
     {
-        let result = std::process::Command::new(get_mpcmdrun_path())
+        let result = crate::shell::hidden_command(get_mpcmdrun_path())
             .args(["-Scan", "-ScanType", "1"])
             .spawn();
 
@@ -92,7 +92,7 @@ pub fn run_quick_scan() -> ScanOperation {
 pub fn run_full_scan() -> ScanOperation {
     #[cfg(target_os = "windows")]
     {
-        let result = std::process::Command::new(get_mpcmdrun_path())
+        let result = crate::shell::hidden_command(get_mpcmdrun_path())
             .args(["-Scan", "-ScanType", "2"])
             .spawn();
 
@@ -125,7 +125,7 @@ pub fn run_offline_scan() -> ScanOperation {
     {
         let script =
             "Start-MpWDOScan; Write-Output 'Offline scan scheduled. Reboot to begin.'";
-        let result = std::process::Command::new("powershell")
+        let result = crate::shell::hidden_command("powershell")
             .args(["-NoProfile", "-Command", script])
             .output();
 
@@ -165,7 +165,7 @@ pub fn run_offline_scan() -> ScanOperation {
 pub fn update_signatures() -> ScanOperation {
     #[cfg(target_os = "windows")]
     {
-        let result = std::process::Command::new(get_mpcmdrun_path())
+        let result = crate::shell::hidden_command(get_mpcmdrun_path())
             .args(["-SignatureUpdate"])
             .output();
 
@@ -259,7 +259,7 @@ fn get_defender_status_windows() -> DefenderStatus {
         $result | ConvertTo-Json -Compress
     "#;
 
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args(["-NoProfile", "-Command", script])
         .output();
 
@@ -322,7 +322,7 @@ fn get_threat_history_windows() -> Vec<ThreatRecord> {
         } | ConvertTo-Json -Compress -Depth 3
     "#;
 
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args(["-NoProfile", "-Command", script])
         .output();
 

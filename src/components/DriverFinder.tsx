@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { open as shellOpen } from "@tauri-apps/plugin-shell";
 import "./DriverFinder.css";
@@ -107,9 +107,8 @@ function DriverFinder() {
     });
   };
 
-  useEffect(() => {
-    runScan();
-  }, []);
+  // No auto-scan on mount — driver enumeration runs a WMI query which
+  // spikes CPU for a second or two. User-initiated only.
 
   const filtered = result
     ? result.drivers.filter((d) => {

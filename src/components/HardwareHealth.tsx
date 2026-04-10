@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./HardwareHealth.css";
 
@@ -124,9 +124,10 @@ function HardwareHealth() {
     }
   };
 
-  useEffect(() => {
-    runScan();
-  }, []);
+  // NOTE: we deliberately do NOT auto-scan on mount. Hardware health
+  // scans spawn multiple PowerShell queries which bog the machine down
+  // for a few seconds. The user clicks "Scan Hardware" when they want
+  // a report. Nothing should ever run without the user asking.
 
   return (
     <div className="hardware-health">
@@ -155,6 +156,23 @@ function HardwareHealth() {
           </p>
         </div>
       </div>
+
+      {/* Initial landing — click to scan */}
+      {!report && !loading && (
+        <div className="hh-landing">
+          <div className="hh-landing-icon">🩺</div>
+          <h3>Ready when you are.</h3>
+          <p>
+            Hardware health scans are run <strong>only when you ask</strong>.
+            They take 10–30 seconds and read SMART disk status, battery
+            capacity, CPU thermal sensors (if available), and Windows
+            hardware error logs. Nothing is modified — purely read-only.
+          </p>
+          <button className="btn btn-primary" onClick={runScan}>
+            Scan Hardware Now
+          </button>
+        </div>
+      )}
 
       {/* Overall status + scan button */}
       {report && (

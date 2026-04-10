@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./NetworkMonitor.css";
 
@@ -131,9 +131,8 @@ function NetworkMonitor() {
     }
   };
 
-  useEffect(() => {
-    runScan();
-  }, []);
+  // No auto-scan on mount. Signature checking every process's binary
+  // is expensive — user-initiated only.
 
   const filtered = result
     ? result.connections.filter((c) => {

@@ -155,7 +155,7 @@ fn enumerate_windows_connections() -> Vec<NetworkConnection> {
         } | ConvertTo-Json -Compress -Depth 3
     "#;
 
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args(["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script])
         .output();
 
@@ -271,7 +271,7 @@ fn check_signature(path: &str) -> Option<bool> {
         "(Get-AuthenticodeSignature -LiteralPath '{}' -ErrorAction SilentlyContinue).Status",
         path.replace('\'', "''")
     );
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args(["-NoProfile", "-Command", &script])
         .output()
         .ok()?;

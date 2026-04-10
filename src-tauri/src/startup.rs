@@ -462,7 +462,7 @@ fn scan_task_scheduler() -> Vec<StartupEntry> {
     // Use schtasks command-line to enumerate tasks (more reliable than COM)
     let mut entries = Vec::new();
 
-    let output = std::process::Command::new("schtasks")
+    let output = crate::shell::hidden_command("schtasks")
         .args(["/query", "/fo", "CSV", "/v", "/nh"])
         .output();
 
@@ -533,7 +533,7 @@ fn scan_windows_services() -> Vec<StartupEntry> {
     ];
 
     for (svc_name, display, _tag) in &bloatware_services {
-        let output = std::process::Command::new("sc")
+        let output = crate::shell::hidden_command("sc")
             .args(["qc", svc_name])
             .output();
 
@@ -662,7 +662,7 @@ fn toggle_registry_entry(entry: &StartupEntry, enable: bool, is_hklm: bool) -> T
 #[cfg(target_os = "windows")]
 fn toggle_task_scheduler_entry(entry: &StartupEntry, enable: bool) -> ToggleResult {
     let action = if enable { "/enable" } else { "/disable" };
-    let output = std::process::Command::new("schtasks")
+    let output = crate::shell::hidden_command("schtasks")
         .args(["/change", "/tn", &entry.source_path, action])
         .output();
 
@@ -763,7 +763,7 @@ fn toggle_startup_folder_entry(entry: &StartupEntry, enable: bool) -> ToggleResu
 #[cfg(target_os = "windows")]
 fn toggle_service_entry(entry: &StartupEntry, enable: bool) -> ToggleResult {
     let start_type = if enable { "auto" } else { "demand" };
-    let output = std::process::Command::new("sc")
+    let output = crate::shell::hidden_command("sc")
         .args(["config", &entry.name, &format!("start={}", start_type)])
         .output();
 

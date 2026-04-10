@@ -406,7 +406,7 @@ fn export_key_to_reg(
     let filename = format!("{}_{}_{}.reg", timestamp, entry.hive, safe_name);
     let backup_path = backup_dir.join(&filename);
 
-    let output = std::process::Command::new("reg")
+    let output = crate::shell::hidden_command("reg")
         .args([
             "export",
             &entry.full_key_path,
@@ -438,7 +438,7 @@ fn export_key_to_reg(
 
 #[cfg(target_os = "windows")]
 fn delete_registry_key(entry: &DeadUninstallEntry) -> Result<(), String> {
-    let output = std::process::Command::new("reg")
+    let output = crate::shell::hidden_command("reg")
         .args(["delete", &entry.full_key_path, "/f"])
         .output()
         .map_err(|e| format!("reg delete failed: {}", e))?;

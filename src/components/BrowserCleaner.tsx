@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./BrowserCleaner.css";
 
@@ -162,9 +162,8 @@ function BrowserCleaner() {
     });
   };
 
-  useEffect(() => {
-    runScan();
-  }, []);
+  // No auto-scan on mount — walks profile dirs and enumerates
+  // processes. User clicks "Scan Browser Data" when they want to.
 
   const totalSelectedSize = profiles.reduce(
     (sum, p) =>

@@ -185,7 +185,7 @@ pub fn apply_fix(check_id: &str) -> FixResult {
 
 #[cfg(target_os = "windows")]
 fn run_powershell(script: &str) -> Result<String, String> {
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args([
             "-NoProfile",
             "-ExecutionPolicy",

@@ -290,7 +290,7 @@ fn enumerate_windows_drivers() -> Vec<DriverInfo> {
             } | ConvertTo-Json -Compress -Depth 3
     "#;
 
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args([
             "-NoProfile",
             "-ExecutionPolicy",

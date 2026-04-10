@@ -230,7 +230,7 @@ fn scan_disks_windows() -> Vec<DiskHealth> {
         $disks | ConvertTo-Json -Compress -Depth 3
     "#;
 
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args([
             "-NoProfile",
             "-ExecutionPolicy",
@@ -380,7 +380,7 @@ fn scan_battery_windows() -> BatteryHealth {
         }
     "#;
 
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args([
             "-NoProfile",
             "-ExecutionPolicy",
@@ -523,7 +523,7 @@ fn scan_cpu_thermal_windows() -> CpuThermal {
         }
     "#;
 
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args([
             "-NoProfile",
             "-ExecutionPolicy",
@@ -631,7 +631,7 @@ fn scan_memory_errors_windows() -> MemoryErrors {
         }
     "#;
 
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args([
             "-NoProfile",
             "-ExecutionPolicy",

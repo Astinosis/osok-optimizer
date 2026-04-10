@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./DefenderCenter.css";
 
@@ -73,9 +73,8 @@ function DefenderCenter() {
     }
   };
 
-  useEffect(() => {
-    loadData();
-  }, []);
+  // No auto-load on mount. Defender status queries several PowerShell
+  // cmdlets — user clicks "Check Status" when they want a report.
 
   const statusItems = status
     ? [

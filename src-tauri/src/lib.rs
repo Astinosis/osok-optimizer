@@ -17,6 +17,7 @@ mod quarantine;
 mod registry_cleaner;
 mod scanner;
 mod scheduler;
+mod shell;
 mod startup;
 mod threat_hunter;
 

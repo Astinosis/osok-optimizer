@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Tooltip, TECH_TERMS } from "./shared/Tooltip";
 import "./SecurityHardening.css";
@@ -145,9 +145,9 @@ function SecurityHardening() {
     }
   };
 
-  useEffect(() => {
-    runCheck();
-  }, []);
+  // No auto-check on mount — the posture check runs a dozen PowerShell
+  // queries (Defender, Firewall, UAC, SmartScreen, etc). User clicks
+  // "Check Security Posture" when they want a report.
 
   return (
     <div className="security-hardening">

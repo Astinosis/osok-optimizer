@@ -35,6 +35,20 @@
   border-color: var(--border);
 }
 
+.health-hero.unchecked {
+  background: linear-gradient(
+    135deg,
+    rgba(108, 92, 231, 0.15) 0%,
+    rgba(108, 92, 231, 0.04) 100%
+  );
+  border-color: var(--accent);
+}
+
+.health-hero.unchecked .health-hero-icon {
+  background: var(--accent);
+  color: white;
+}
+
 .health-hero.protected {
   background: linear-gradient(
     135deg,
@@ -126,6 +140,32 @@
   gap: 12px;
   padding: 16px 20px;
   border-bottom: 1px solid var(--border);
+}
+
+.health-card-action {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.health-card-action:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.health-row-value.not-run {
+  color: var(--text-secondary);
+  font-style: italic;
+  font-weight: 400;
 }
 
 .health-card-icon {

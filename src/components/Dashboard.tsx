@@ -77,7 +77,7 @@ interface MaintenanceSummary {
   all_tasks: MaintenanceTask[];
 }
 
-type OverallHealth = "protected" | "warning" | "critical" | "loading";
+type OverallHealth = "protected" | "warning" | "critical" | "loading" | "unchecked";
 
 function formatUptime(seconds: number): string {
   const days = Math.floor(seconds / 86400);
@@ -181,18 +181,9 @@ function Dashboard() {
     }
   };
 
-  const fetchSlowData = async () => {
-    // Launch everything in parallel with independent loading states
-    invoke<SecurityPosture>("run_security_posture_check")
-      .then((p) => setPosture(p))
-      .catch((e) => console.error("posture:", e))
-      .finally(() => setPostureLoading(false));
-
-    invoke<DefenderStatus>("get_defender_status")
-      .then((d) => setDefender(d))
-      .catch((e) => console.error("defender:", e))
-      .finally(() => setDefenderLoading(false));
-
+  // Cheap on-mount fetches: these only read JSON config files and
+  // in-process sysinfo, no PowerShell and no filesystem walks.
+  const fetchCheapData = async () => {
     invoke<QuarantineStats>("get_quarantine_stats")
       .then((q) => setQuarantine(q))
       .catch((e) => console.error("quarantine:", e));
@@ -202,9 +193,31 @@ function Dashboard() {
       .catch((e) => console.error("maintenance:", e));
   };
 
+  // Explicit, user-initiated security check. Runs a dozen PowerShell
+  // queries so it's only fired when the user clicks the button.
+  const runSecurityCheck = async () => {
+    setPostureLoading(true);
+    setDefenderLoading(true);
+
+    invoke<SecurityPosture>("run_security_posture_check")
+      .then((p) => setPosture(p))
+      .catch((e) => console.error("posture:", e))
+      .finally(() => setPostureLoading(false));
+
+    invoke<DefenderStatus>("get_defender_status")
+      .then((d) => setDefender(d))
+      .catch((e) => console.error("defender:", e))
+      .finally(() => setDefenderLoading(false));
+  };
+
   useEffect(() => {
+    // On mount: only the CHEAP fetches (JSON reads + in-process
+    // sysinfo). Security posture and Defender status require an
+    // explicit user click via runSecurityCheck() below.
     fetchInfo();
-    fetchSlowData();
+    fetchCheapData();
+    setPostureLoading(false);
+    setDefenderLoading(false);
     const interval = setInterval(fetchInfo, 3000);
     return () => clearInterval(interval);
   }, []);
@@ -230,7 +243,16 @@ function Dashboard() {
 
   // Compute overall health status
   const computeOverallHealth = (): OverallHealth => {
-    if (postureLoading && defenderLoading) return "loading";
+    if (postureLoading || defenderLoading) return "loading";
+
+    // If we haven't actually run the security check yet, don't lie
+    // about the result. Show an "unchecked" state that prompts the
+    // user to click Check Now.
+    if (!posture && !defender) {
+      // Maintenance-only check — still mark overdue maintenance visible
+      // but the banner says "unchecked" overall.
+      return "unchecked";
+    }
 
     const criticalSecurity =
       (posture?.critical_count ?? 0) > 0 ||
@@ -253,6 +275,17 @@ function Dashboard() {
           title: "Checking your system...",
           subtitle: "Running security and health checks.",
         };
+      case "unchecked": {
+        const overdue = maintenance?.overdue_count ?? 0;
+        const suffix =
+          overdue > 0
+            ? ` ${overdue} maintenance task${overdue === 1 ? "" : "s"} already overdue.`
+            : "";
+        return {
+          title: "Ready When You Are",
+          subtitle: `No scans have been run yet. Click "Check Now" on the Digital Health card below for a security report.${suffix}`,
+        };
+      }
       case "protected": {
         const tasks = maintenance?.total_tasks ?? 0;
         return {
@@ -316,7 +349,9 @@ function Dashboard() {
               ? "!"
               : overallHealth === "critical"
                 ? "✗"
-                : "…"}
+                : overallHealth === "unchecked"
+                  ? "🛡"
+                  : "…"}
         </div>
         <div className="health-hero-text">
           <h2>{hero.title}</h2>
@@ -334,6 +369,23 @@ function Dashboard() {
           <div className="health-card-header">
             <span className="health-card-icon">🛡</span>
             <h3>Digital Health</h3>
+            {!posture && !defender && !postureLoading && !defenderLoading && (
+              <button
+                className="health-card-action"
+                onClick={runSecurityCheck}
+                title="Runs a dozen read-only PowerShell queries to check Defender, Firewall, UAC, and more."
+              >
+                Check Now
+              </button>
+            )}
+            {(posture || defender) && !postureLoading && !defenderLoading && (
+              <button
+                className="health-card-action"
+                onClick={runSecurityCheck}
+              >
+                Re-check
+              </button>
+            )}
           </div>
 
           <div className="health-card-body">
@@ -349,7 +401,7 @@ function Dashboard() {
                   {posture.grade} ({posture.score}/100)
                 </span>
               ) : (
-                <span className="health-row-value">—</span>
+                <span className="health-row-value not-run">Not checked yet</span>
               )}
             </div>
 
@@ -365,7 +417,7 @@ function Dashboard() {
                   {defender.real_time_protection ? "Active ✓" : "OFF ✗"}
                 </span>
               ) : (
-                <span className="health-row-value">—</span>
+                <span className="health-row-value not-run">Not checked yet</span>
               )}
             </div>
 

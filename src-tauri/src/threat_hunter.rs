@@ -309,7 +309,7 @@ fn check_signature_windows(path: &str) -> Option<bool> {
         "(Get-AuthenticodeSignature -LiteralPath '{}').Status",
         path.replace("'", "''")
     );
-    let output = std::process::Command::new("powershell")
+    let output = crate::shell::hidden_command("powershell")
         .args(["-NoProfile", "-Command", &script])
         .output()
         .ok()?;
@@ -332,7 +332,7 @@ fn find_suspicious_scheduled_tasks() -> Vec<SuspiciousEntry> {
 
     #[cfg(target_os = "windows")]
     {
-        let output = std::process::Command::new("schtasks")
+        let output = crate::shell::hidden_command("schtasks")
             .args(["/query", "/fo", "CSV", "/v", "/nh"])
             .output();
 
@@ -582,7 +582,7 @@ fn check_dns_config() -> Vec<SuspiciousEntry> {
         let script = "Get-DnsClientServerAddress -AddressFamily IPv4 | \
                       Where-Object { $_.ServerAddresses.Count -gt 0 } | \
                       Select-Object -ExpandProperty ServerAddresses";
-        let output = std::process::Command::new("powershell")
+        let output = crate::shell::hidden_command("powershell")
             .args(["-NoProfile", "-Command", script])
             .output();
 

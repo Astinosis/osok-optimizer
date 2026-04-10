@@ -121,9 +121,12 @@ function ThreatHunter() {
     }
   };
 
+  // Only check the (cheap) VirusTotal key on mount. Do NOT auto-run
+  // the threat hunt — it walks the filesystem and runs signature
+  // checks on every binary, which is expensive and should only fire
+  // when the user explicitly asks for it.
   useEffect(() => {
     checkVtKey();
-    runScan();
   }, []);
 
   const sections = scanResult

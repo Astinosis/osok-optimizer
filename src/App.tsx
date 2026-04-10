@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
 import { useMode } from "./contexts/ModeContext";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
@@ -63,15 +62,11 @@ function App() {
     }
   }, [isSimple, activePage]);
 
-  // Run any overdue scheduled scans in the background on startup.
-  // Non-blocking — failures are silent and users can always manually
-  // trigger scans from the Schedule page.
-  useEffect(() => {
-    invoke("run_due_scans").catch((err) => {
-      // Log to console only — don't interrupt the user
-      console.warn("Auto-scan on startup failed:", err);
-    });
-  }, []);
+  // NO automatic scans on startup. Ever. Opening the app should do
+  // nothing invasive — no background PowerShell processes, no
+  // filesystem walks, no network queries. The user explicitly
+  // triggers scans from their respective pages or from the Schedule
+  // page's "Run Due Scans Now" button.
 
   const renderPage = () => {
     switch (activePage) {

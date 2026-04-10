@@ -2,6 +2,41 @@
   max-width: 1000px;
 }
 
+/* ── Landing state ──────────────────────── */
+
+.hh-landing {
+  background: var(--bg-card);
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+  padding: 48px 40px;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.hh-landing-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.hh-landing h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.hh-landing p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.hh-landing p strong {
+  color: var(--text-primary);
+}
+
 /* ── Positioning banner ─────────────────── */
 
 .hh-positioning {
