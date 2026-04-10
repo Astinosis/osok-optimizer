@@ -1,3 +1,4 @@
+mod browser_cleaner;
 mod browser_ext;
 mod cleaner;
 mod config;
@@ -12,6 +13,7 @@ mod scanner;
 mod startup;
 mod threat_hunter;
 
+use browser_cleaner::{BrowserCleanResult, BrowserProfile};
 use browser_ext::ExtensionScanResult;
 use cleaner::CleanSummary;
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
@@ -235,6 +237,17 @@ fn scan_browser_extensions() -> ExtensionScanResult {
     browser_ext::scan_browser_extensions()
 }
 
+// ── Browser Data Cleaner ────────────────────────────────────────
+#[tauri::command]
+fn scan_browser_data() -> Vec<BrowserProfile> {
+    browser_cleaner::scan_browser_data()
+}
+
+#[tauri::command]
+fn clean_browser_items(paths: Vec<String>) -> BrowserCleanResult {
+    browser_cleaner::clean_browser_items(paths)
+}
+
 // ── Harden My PC (one-click orchestrator) ───────────────────────
 #[tauri::command]
 fn preview_harden_actions() -> HardenPreview {
@@ -297,6 +310,9 @@ pub fn run() {
             scan_network_connections,
             // Browser Extension Audit
             scan_browser_extensions,
+            // Browser Data Cleaner
+            scan_browser_data,
+            clean_browser_items,
             // Quarantine
             list_quarantine,
             get_quarantine_stats,
