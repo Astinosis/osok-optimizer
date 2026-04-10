@@ -1,6 +1,7 @@
 mod cleaner;
 mod config;
 mod defender;
+mod harden;
 mod hardening;
 mod processes;
 mod scanner;
@@ -9,6 +10,7 @@ mod threat_hunter;
 
 use cleaner::CleanSummary;
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
+use harden::{HardenPreview, HardenResult};
 use hardening::{FixResult, SecurityPosture};
 use processes::{ProcessInfo, StartupItem};
 use scanner::{JunkScanResult, LargeFile, SystemInfo};
@@ -166,6 +168,27 @@ fn get_defender_threat_history() -> Vec<ThreatRecord> {
     defender::get_threat_history()
 }
 
+// ── Harden My PC (one-click orchestrator) ───────────────────────
+#[tauri::command]
+fn preview_harden_actions() -> HardenPreview {
+    harden::preview_harden_actions()
+}
+
+#[tauri::command]
+fn execute_harden(
+    apply_security_fixes: bool,
+    disable_bloatware: bool,
+    disable_high_impact: bool,
+    trigger_defender_scan: bool,
+) -> HardenResult {
+    harden::execute_harden(
+        apply_security_fixes,
+        disable_bloatware,
+        disable_high_impact,
+        trigger_defender_scan,
+    )
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -203,6 +226,9 @@ pub fn run() {
             run_defender_offline_scan,
             update_defender_signatures,
             get_defender_threat_history,
+            // Harden My PC
+            preview_harden_actions,
+            execute_harden,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

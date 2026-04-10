@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import HardenPanel from "./HardenPanel";
 import "./Dashboard.css";
 
 interface SystemInfo {
@@ -120,6 +121,8 @@ function Dashboard() {
   return (
     <div className="dashboard">
       <h2 className="page-title">System Dashboard</h2>
+
+      <HardenPanel />
 
       <div className="system-overview">
         <div className="info-card">
