@@ -1,6 +1,6 @@
 import "./Sidebar.css";
 
-type Page = "dashboard" | "cleaner" | "processes" | "large-files";
+type Page = "dashboard" | "cleaner" | "processes" | "large-files" | "startup";
 
 interface SidebarProps {
   activePage: Page;
@@ -9,6 +9,7 @@ interface SidebarProps {
 
 const navItems: { id: Page; label: string; icon: string }[] = [
   { id: "dashboard", label: "Dashboard", icon: "📊" },
+  { id: "startup", label: "Startup Optimizer", icon: "🚀" },
   { id: "cleaner", label: "System Cleaner", icon: "🧹" },
   { id: "processes", label: "Process Manager", icon: "⚙️" },
   { id: "large-files", label: "Large Files", icon: "📁" },

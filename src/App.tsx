@@ -4,9 +4,10 @@ import Dashboard from "./components/Dashboard";
 import SystemCleaner from "./components/SystemCleaner";
 import ProcessManager from "./components/ProcessManager";
 import LargeFileFinder from "./components/LargeFileFinder";
+import StartupOptimizer from "./components/StartupOptimizer";
 import "./App.css";
 
-type Page = "dashboard" | "cleaner" | "processes" | "large-files";
+type Page = "dashboard" | "cleaner" | "processes" | "large-files" | "startup";
 
 function App() {
   const [activePage, setActivePage] = useState<Page>("dashboard");
@@ -21,6 +22,8 @@ function App() {
         return <ProcessManager />;
       case "large-files":
         return <LargeFileFinder />;
+      case "startup":
+        return <StartupOptimizer />;
     }
   };
 

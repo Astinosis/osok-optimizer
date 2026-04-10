@@ -1,10 +1,12 @@
 mod cleaner;
 mod processes;
 mod scanner;
+mod startup;
 
 use cleaner::CleanSummary;
 use processes::{ProcessInfo, StartupItem};
 use scanner::{JunkScanResult, LargeFile, SystemInfo};
+use startup::{BootOptimizationSummary, StartupEntry, ToggleResult};
 
 #[tauri::command]
 fn get_system_info() -> SystemInfo {
@@ -47,6 +49,22 @@ fn kill_process(pid: u32) -> Result<(), String> {
     processes::kill_process(pid)
 }
 
+#[tauri::command]
+fn scan_startup_entries() -> Vec<StartupEntry> {
+    startup::scan_startup_entries()
+}
+
+#[tauri::command]
+fn get_boot_optimization_summary() -> BootOptimizationSummary {
+    let entries = startup::scan_startup_entries();
+    startup::get_optimization_summary(&entries)
+}
+
+#[tauri::command]
+fn toggle_startup_entry(entry: StartupEntry, enable: bool) -> ToggleResult {
+    startup::toggle_startup_entry(&entry, enable)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -59,6 +77,9 @@ pub fn run() {
             get_running_processes,
             get_startup_items,
             kill_process,
+            scan_startup_entries,
+            get_boot_optimization_summary,
+            toggle_startup_entry,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
