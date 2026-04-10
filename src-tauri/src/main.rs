@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    osok_optimizer_lib::run()
+    osok_sentinel_lib::run()
 }

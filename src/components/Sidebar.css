@@ -38,6 +38,16 @@
   flex-direction: column;
   gap: 4px;
   padding: 0 12px;
+  overflow-y: auto;
+}
+
+.nav-group-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 12px 16px 4px;
+  opacity: 0.6;
 }
 
 .nav-item {

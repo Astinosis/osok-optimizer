@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/nicksenger/tauri/HEAD/crates/tauri-config-schema/schema.json",
-  "productName": "OSOK Optimizer",
-  "version": "1.0.0",
-  "identifier": "com.osok.optimizer",
+  "productName": "OSOK Sentinel",
+  "version": "1.1.0",
+  "identifier": "com.osok.sentinel",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -10,12 +10,12 @@
     "frontendDist": "../dist"
   },
   "app": {
-    "title": "OSOK Optimizer",
+    "title": "OSOK Sentinel",
     "windows": [
       {
-        "title": "OSOK Optimizer",
-        "width": 1100,
-        "height": 750,
+        "title": "OSOK Sentinel",
+        "width": 1200,
+        "height": 800,
         "resizable": true,
         "fullscreen": false
       }

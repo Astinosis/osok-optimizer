@@ -1,17 +1,28 @@
 import "./Sidebar.css";
 
-type Page = "dashboard" | "cleaner" | "processes" | "large-files" | "startup";
+type Page =
+  | "dashboard"
+  | "hardening"
+  | "threats"
+  | "defender"
+  | "startup"
+  | "cleaner"
+  | "processes"
+  | "large-files";
 
 interface SidebarProps {
   activePage: Page;
   onNavigate: (page: Page) => void;
 }
 
-const navItems: { id: Page; label: string; icon: string }[] = [
+const navItems: { id: Page; label: string; icon: string; group?: string }[] = [
   { id: "dashboard", label: "Dashboard", icon: "📊" },
-  { id: "startup", label: "Startup Optimizer", icon: "🚀" },
+  { id: "hardening", label: "Security Hardening", icon: "🛡", group: "SECURITY" },
+  { id: "threats", label: "Threat Hunter", icon: "🎯" },
+  { id: "defender", label: "Defender Center", icon: "🔰" },
+  { id: "startup", label: "Startup Optimizer", icon: "🚀", group: "OPTIMIZATION" },
   { id: "cleaner", label: "System Cleaner", icon: "🧹" },
-  { id: "processes", label: "Process Manager", icon: "⚙️" },
+  { id: "processes", label: "Process Manager", icon: "⚙" },
   { id: "large-files", label: "Large Files", icon: "📁" },
 ];
 
@@ -20,22 +31,26 @@ function Sidebar({ activePage, onNavigate }: SidebarProps) {
     <aside className="sidebar">
       <div className="sidebar-header">
         <h1 className="sidebar-title">OSOK</h1>
-        <span className="sidebar-subtitle">Optimizer</span>
+        <span className="sidebar-subtitle">Sentinel</span>
       </div>
       <nav className="sidebar-nav">
         {navItems.map((item) => (
-          <button
-            key={item.id}
-            className={`nav-item ${activePage === item.id ? "active" : ""}`}
-            onClick={() => onNavigate(item.id)}
-          >
-            <span className="nav-icon">{item.icon}</span>
-            <span className="nav-label">{item.label}</span>
-          </button>
+          <div key={item.id}>
+            {item.group && (
+              <div className="nav-group-label">{item.group}</div>
+            )}
+            <button
+              className={`nav-item ${activePage === item.id ? "active" : ""}`}
+              onClick={() => onNavigate(item.id)}
+            >
+              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-label">{item.label}</span>
+            </button>
+          </div>
         ))}
       </nav>
       <div className="sidebar-footer">
-        <span className="version">v1.0.0</span>
+        <span className="version">v1.1.0</span>
       </div>
     </aside>
   );

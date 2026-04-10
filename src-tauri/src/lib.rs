@@ -1,18 +1,27 @@
 mod cleaner;
+mod config;
+mod defender;
+mod hardening;
 mod processes;
 mod scanner;
 mod startup;
+mod threat_hunter;
 
 use cleaner::CleanSummary;
+use defender::{DefenderStatus, ScanOperation, ThreatRecord};
+use hardening::{FixResult, SecurityPosture};
 use processes::{ProcessInfo, StartupItem};
 use scanner::{JunkScanResult, LargeFile, SystemInfo};
 use startup::{BootOptimizationSummary, StartupEntry, ToggleResult};
+use threat_hunter::{ThreatScanResult, VirusTotalResult};
 
+// ── Dashboard / system info ──────────────────────────────────────
 #[tauri::command]
 fn get_system_info() -> SystemInfo {
     scanner::get_system_info()
 }
 
+// ── Cleaner ──────────────────────────────────────────────────────
 #[tauri::command]
 fn scan_junk_files() -> JunkScanResult {
     scanner::scan_junk_files()
@@ -31,9 +40,16 @@ fn clean_files(
     crash_paths: Vec<String>,
     thumb_paths: Vec<String>,
 ) -> CleanSummary {
-    cleaner::clean_by_categories(&temp_paths, &cache_paths, &log_paths, &crash_paths, &thumb_paths)
+    cleaner::clean_by_categories(
+        &temp_paths,
+        &cache_paths,
+        &log_paths,
+        &crash_paths,
+        &thumb_paths,
+    )
 }
 
+// ── Process Manager ──────────────────────────────────────────────
 #[tauri::command]
 fn get_running_processes() -> Vec<ProcessInfo> {
     processes::get_running_processes()
@@ -49,6 +65,7 @@ fn kill_process(pid: u32) -> Result<(), String> {
     processes::kill_process(pid)
 }
 
+// ── Startup Optimizer ────────────────────────────────────────────
 #[tauri::command]
 fn scan_startup_entries() -> Vec<StartupEntry> {
     startup::scan_startup_entries()
@@ -65,21 +82,127 @@ fn toggle_startup_entry(entry: StartupEntry, enable: bool) -> ToggleResult {
     startup::toggle_startup_entry(&entry, enable)
 }
 
+// ── Security Hardening ───────────────────────────────────────────
+#[tauri::command]
+fn run_security_posture_check() -> SecurityPosture {
+    hardening::run_security_posture_check()
+}
+
+#[tauri::command]
+fn apply_hardening_fix(check_id: String) -> FixResult {
+    hardening::apply_fix(&check_id)
+}
+
+#[tauri::command]
+fn apply_all_hardening_fixes() -> Vec<FixResult> {
+    let posture = hardening::run_security_posture_check();
+    posture
+        .checks
+        .iter()
+        .filter(|c| c.fix_available && c.status != hardening::CheckStatus::Good)
+        .map(|c| hardening::apply_fix(&c.id))
+        .collect()
+}
+
+// ── Threat Hunter ────────────────────────────────────────────────
+#[tauri::command]
+fn scan_for_threats() -> ThreatScanResult {
+    threat_hunter::scan_for_threats()
+}
+
+#[tauri::command]
+fn hash_file(path: String) -> Result<String, String> {
+    threat_hunter::hash_file(&path)
+}
+
+#[tauri::command]
+fn scan_file_with_virustotal(path: String) -> Result<VirusTotalResult, String> {
+    threat_hunter::scan_file_with_virustotal(&path)
+}
+
+#[tauri::command]
+fn virustotal_lookup(sha256: String) -> Result<VirusTotalResult, String> {
+    threat_hunter::virustotal_lookup(&sha256)
+}
+
+#[tauri::command]
+fn set_virustotal_key(key: String) -> Result<(), String> {
+    config::set_virustotal_key(key)
+}
+
+#[tauri::command]
+fn has_virustotal_key() -> bool {
+    config::has_virustotal_key()
+}
+
+// ── Defender Integration ─────────────────────────────────────────
+#[tauri::command]
+fn get_defender_status() -> DefenderStatus {
+    defender::get_defender_status()
+}
+
+#[tauri::command]
+fn run_defender_quick_scan() -> ScanOperation {
+    defender::run_quick_scan()
+}
+
+#[tauri::command]
+fn run_defender_full_scan() -> ScanOperation {
+    defender::run_full_scan()
+}
+
+#[tauri::command]
+fn run_defender_offline_scan() -> ScanOperation {
+    defender::run_offline_scan()
+}
+
+#[tauri::command]
+fn update_defender_signatures() -> ScanOperation {
+    defender::update_signatures()
+}
+
+#[tauri::command]
+fn get_defender_threat_history() -> Vec<ThreatRecord> {
+    defender::get_threat_history()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_shell::init())
         .invoke_handler(tauri::generate_handler![
+            // System / dashboard
             get_system_info,
+            // Cleaner
             scan_junk_files,
             find_large_files,
             clean_files,
+            // Process manager
             get_running_processes,
             get_startup_items,
             kill_process,
+            // Startup optimizer
             scan_startup_entries,
             get_boot_optimization_summary,
             toggle_startup_entry,
+            // Security hardening
+            run_security_posture_check,
+            apply_hardening_fix,
+            apply_all_hardening_fixes,
+            // Threat hunter
+            scan_for_threats,
+            hash_file,
+            scan_file_with_virustotal,
+            virustotal_lookup,
+            set_virustotal_key,
+            has_virustotal_key,
+            // Defender integration
+            get_defender_status,
+            run_defender_quick_scan,
+            run_defender_full_scan,
+            run_defender_offline_scan,
+            update_defender_signatures,
+            get_defender_threat_history,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

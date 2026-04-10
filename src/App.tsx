@@ -1,13 +1,24 @@
 import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./components/Dashboard";
+import SecurityHardening from "./components/SecurityHardening";
+import ThreatHunter from "./components/ThreatHunter";
+import DefenderCenter from "./components/DefenderCenter";
+import StartupOptimizer from "./components/StartupOptimizer";
 import SystemCleaner from "./components/SystemCleaner";
 import ProcessManager from "./components/ProcessManager";
 import LargeFileFinder from "./components/LargeFileFinder";
-import StartupOptimizer from "./components/StartupOptimizer";
 import "./App.css";
 
-type Page = "dashboard" | "cleaner" | "processes" | "large-files" | "startup";
+type Page =
+  | "dashboard"
+  | "hardening"
+  | "threats"
+  | "defender"
+  | "startup"
+  | "cleaner"
+  | "processes"
+  | "large-files";
 
 function App() {
   const [activePage, setActivePage] = useState<Page>("dashboard");
@@ -16,14 +27,20 @@ function App() {
     switch (activePage) {
       case "dashboard":
         return <Dashboard />;
+      case "hardening":
+        return <SecurityHardening />;
+      case "threats":
+        return <ThreatHunter />;
+      case "defender":
+        return <DefenderCenter />;
+      case "startup":
+        return <StartupOptimizer />;
       case "cleaner":
         return <SystemCleaner />;
       case "processes":
         return <ProcessManager />;
       case "large-files":
         return <LargeFileFinder />;
-      case "startup":
-        return <StartupOptimizer />;
     }
   };
 
