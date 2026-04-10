@@ -3,6 +3,7 @@ mod browser_ext;
 mod cleaner;
 mod config;
 mod defender;
+mod duplicate_finder;
 mod harden;
 mod hardening;
 mod maintenance;
@@ -17,6 +18,7 @@ mod threat_hunter;
 use browser_cleaner::{BrowserCleanResult, BrowserProfile};
 use browser_ext::ExtensionScanResult;
 use cleaner::CleanSummary;
+use duplicate_finder::{DuplicateCleanResult, DuplicateScanResult};
 use registry_cleaner::{RegistryBackup, RegistryCleanResult, RegistryScanSummary};
 use defender::{DefenderStatus, ScanOperation, ThreatRecord};
 use harden::{HardenPreview, HardenResult};
@@ -266,6 +268,17 @@ fn list_registry_backups() -> Vec<RegistryBackup> {
     registry_cleaner::list_registry_backups()
 }
 
+// ── Duplicate Finder ────────────────────────────────────────────
+#[tauri::command]
+fn scan_duplicates(root: String, min_size_kb: u64) -> DuplicateScanResult {
+    duplicate_finder::scan_duplicates(&root, min_size_kb)
+}
+
+#[tauri::command]
+fn quarantine_duplicates(paths: Vec<String>) -> DuplicateCleanResult {
+    duplicate_finder::quarantine_duplicates(paths)
+}
+
 // ── Harden My PC (one-click orchestrator) ───────────────────────
 #[tauri::command]
 fn preview_harden_actions() -> HardenPreview {
@@ -335,6 +348,9 @@ pub fn run() {
             scan_dead_uninstall_entries,
             clean_dead_uninstall_entries,
             list_registry_backups,
+            // Duplicate Finder
+            scan_duplicates,
+            quarantine_duplicates,
             // Quarantine
             list_quarantine,
             get_quarantine_stats,
