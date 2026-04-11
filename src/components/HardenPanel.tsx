@@ -292,30 +292,32 @@ function HardenPanel() {
                     preview.security_fixes,
                     options.apply_security_fixes,
                     <>
-                      Scanned{" "}
-                      <strong>{preview.security_checks_total}</strong> security
-                      settings ·{" "}
-                      <strong className="ok">
-                        {preview.security_checks_passed} passing
-                      </strong>
-                      {preview.security_checks_unknown > 0 && (
-                        <>
-                          {" · "}
-                          <strong className="warn">
-                            {preview.security_checks_unknown} couldn't be read
-                          </strong>
-                        </>
-                      )}
-                      {preview.security_checks_not_fixable > 0 && (
-                        <>
-                          {" · "}
-                          {preview.security_checks_not_fixable} need manual
-                          review
-                        </>
-                      )}
-                      . Zero need an automatic fix. If that feels wrong, visit
-                      the <strong>Security Hardening</strong> page to see each
-                      check's exact state.
+                      <div className="empty-good">
+                        <span className="empty-good-icon">✓</span>
+                        <div>
+                          <strong>Your Windows security looks good.</strong>
+                          <br />
+                          We checked {preview.security_checks_total} important
+                          settings (Defender, Firewall, UAC, SmartScreen,
+                          ransomware protection, and more) — nothing needs
+                          fixing right now.
+                          {preview.security_checks_unknown > 0 && (
+                            <>
+                              <br />
+                              <br />
+                              <span className="warn-inline">
+                                ⚠ {preview.security_checks_unknown} check
+                                {preview.security_checks_unknown === 1
+                                  ? ""
+                                  : "s"}{" "}
+                                couldn't be read on your PC. Visit the{" "}
+                                <strong>Security Hardening</strong> page to see
+                                which ones.
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      </div>
                     </>,
                   )}
                 </div>
@@ -344,14 +346,17 @@ function HardenPanel() {
                     preview.bloatware_disables,
                     options.disable_bloatware,
                     <>
-                      Scanned{" "}
-                      <strong>{preview.startup_entries_scanned}</strong> enabled
-                      startup entries · none matched known Windows 11 bloatware
-                      patterns (Teams, Widgets, Cortana, OneDrive, Edge
-                      auto-run, Xbox services, etc.). If you want to disable
-                      apps that aren't technically bloatware but still slow
-                      boot, check the "High-Impact Startup Items" section
-                      below.
+                      <div className="empty-good">
+                        <span className="empty-good-icon">✓</span>
+                        <div>
+                          <strong>No Windows 11 bloatware found.</strong>
+                          <br />
+                          We looked at {preview.startup_entries_scanned}{" "}
+                          startup entries and none of them are the usual
+                          suspects (Teams, Widgets, Cortana, OneDrive, Xbox
+                          services, Edge auto-run, etc.).
+                        </div>
+                      </div>
                     </>,
                   )}
                 </div>
@@ -380,7 +385,17 @@ function HardenPanel() {
                   {renderActionList(
                     preview.high_impact_disables,
                     options.disable_high_impact,
-                    <>No high-impact startup items found.</>,
+                    <>
+                      <div className="empty-good">
+                        <span className="empty-good-icon">✓</span>
+                        <div>
+                          <strong>No heavy startup apps found.</strong>
+                          <br />
+                          Nothing on your startup list is known to
+                          significantly slow your boot.
+                        </div>
+                      </div>
+                    </>,
                   )}
                 </div>
 
