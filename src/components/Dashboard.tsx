@@ -39,6 +39,18 @@ interface SecurityPosture {
   checks: SecurityCheck[];
 }
 
+// Build a plain-English name list of checks in a given state,
+// truncated to 3 items max so the hero subtitle stays compact.
+function listFailingCheckNames(
+  posture: SecurityPosture | null,
+  states: ("Warning" | "Critical")[],
+): { names: string[]; more: number } {
+  if (!posture) return { names: [], more: 0 };
+  const failing = posture.checks.filter((c) => states.includes(c.status as any));
+  const names = failing.slice(0, 3).map((c) => c.name);
+  return { names, more: Math.max(0, failing.length - names.length) };
+}
+
 interface DefenderStatus {
   is_running: boolean;
   real_time_protection: boolean;
@@ -159,7 +171,11 @@ function GaugeRing({
   );
 }
 
-function Dashboard() {
+interface DashboardProps {
+  onNavigate?: (page: string) => void;
+}
+
+function Dashboard({ onNavigate }: DashboardProps) {
   const { isSimple } = useMode();
   const [info, setInfo] = useState<SystemInfo | null>(null);
   const [posture, setPosture] = useState<SecurityPosture | null>(null);
@@ -298,35 +314,59 @@ function Dashboard() {
         };
       }
       case "warning": {
-        const items: string[] = [];
-        if ((posture?.warning_count ?? 0) > 0) {
-          items.push(
-            `${posture!.warning_count} security setting${posture!.warning_count === 1 ? "" : "s"} to review`,
-          );
+        // Name specific warning checks so the user knows WHAT needs
+        // reviewing, not just that "1 thing" needs it.
+        const { names, more } = listFailingCheckNames(posture, ["Warning"]);
+        const parts: string[] = [];
+
+        if (names.length > 0) {
+          const nameList =
+            more > 0
+              ? `${names.join(", ")} and ${more} more`
+              : names.join(", ");
+          parts.push(nameList);
         }
+
         if ((maintenance?.overdue_count ?? 0) > 0) {
-          items.push(
+          parts.push(
             `${maintenance!.overdue_count} maintenance task${maintenance!.overdue_count === 1 ? "" : "s"} overdue`,
           );
         }
+
         return {
           title: "A Few Things Need Attention",
-          subtitle: items.join(" · "),
+          subtitle:
+            parts.length > 0
+              ? `${parts.join(" · ")}. Click anywhere on this banner to review.`
+              : "Click this banner to see what needs review.",
         };
       }
       case "critical": {
-        const items: string[] = [];
-        if ((posture?.critical_count ?? 0) > 0) {
-          items.push(
-            `${posture!.critical_count} critical security issue${posture!.critical_count === 1 ? "" : "s"}`,
-          );
-        }
+        // Name specific critical issues so the user knows the exact
+        // problem to address.
+        const { names, more } = listFailingCheckNames(posture, [
+          "Critical",
+          "Warning",
+        ]);
+        const parts: string[] = [];
+
         if (defender && !defender.real_time_protection) {
-          items.push("Defender real-time protection is OFF");
+          parts.push("Windows Defender real-time protection is OFF");
         }
+        if (names.length > 0) {
+          const nameList =
+            more > 0
+              ? `${names.join(", ")} and ${more} more`
+              : names.join(", ");
+          parts.push(nameList);
+        }
+
         return {
           title: "Critical Issues Detected",
-          subtitle: items.join(" · "),
+          subtitle:
+            parts.length > 0
+              ? `${parts.join(" · ")}. Click this banner to fix them.`
+              : "Click this banner to see what's wrong.",
         };
       }
     }
@@ -338,10 +378,34 @@ function Dashboard() {
     return <div className="page-loading">Loading system info...</div>;
   }
 
+  // The hero becomes an actual clickable link when there's something
+  // to act on — warning/critical states navigate to Security Hardening
+  // so the user can see exactly which checks are failing.
+  const heroClickable =
+    onNavigate !== undefined &&
+    (overallHealth === "warning" || overallHealth === "critical");
+  const handleHeroClick = () => {
+    if (heroClickable) {
+      onNavigate!("hardening");
+    }
+  };
+
   return (
     <div className="dashboard">
       {/* ── Health Hero ─────────────────────── */}
-      <div className={`health-hero ${overallHealth}`}>
+      <div
+        className={`health-hero ${overallHealth} ${heroClickable ? "clickable" : ""}`}
+        onClick={handleHeroClick}
+        role={heroClickable ? "button" : undefined}
+        tabIndex={heroClickable ? 0 : undefined}
+        onKeyDown={
+          heroClickable
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") handleHeroClick();
+              }
+            : undefined
+        }
+      >
         <div className="health-hero-icon">
           {overallHealth === "protected"
             ? "✓"
@@ -357,6 +421,11 @@ function Dashboard() {
           <h2>{hero.title}</h2>
           <p>{hero.subtitle}</p>
         </div>
+        {heroClickable && (
+          <span className="health-hero-cta" aria-hidden="true">
+            Review →
+          </span>
+        )}
       </div>
 
       {/* ── Harden My PC (existing) ─────────── */}

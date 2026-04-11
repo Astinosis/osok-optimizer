@@ -71,7 +71,7 @@ function App() {
   const renderPage = () => {
     switch (activePage) {
       case "dashboard":
-        return <Dashboard />;
+        return <Dashboard onNavigate={(page) => setActivePage(page as Page)} />;
       case "hardening":
         return <SecurityHardening />;
       case "threats":

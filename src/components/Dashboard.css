@@ -30,6 +30,37 @@
   transition: all 0.3s;
 }
 
+.health-hero.clickable {
+  cursor: pointer;
+}
+
+.health-hero.clickable:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.health-hero.clickable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.health-hero-cta {
+  margin-left: auto;
+  padding: 12px 22px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.health-hero.clickable:hover .health-hero-cta {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .health-hero.loading {
   background: var(--bg-card);
   border-color: var(--border);
