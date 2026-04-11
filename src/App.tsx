@@ -22,6 +22,7 @@ import Maintenance from "./components/Maintenance";
 import ProcessManager from "./components/ProcessManager";
 import LargeFileFinder from "./components/LargeFileFinder";
 import About from "./components/About";
+import HelpDesk from "./components/HelpDesk";
 import UpdateChecker from "./components/UpdateChecker";
 import "./App.css";
 
@@ -46,6 +47,7 @@ type Page =
   | "maintenance"
   | "processes"
   | "large-files"
+  | "help-desk"
   | "about";
 
 // Pages that are hidden in Simple mode. If the user is sitting on one
@@ -111,6 +113,8 @@ function App() {
         return <ProcessManager />;
       case "large-files":
         return <LargeFileFinder />;
+      case "help-desk":
+        return <HelpDesk onNavigate={(page) => setActivePage(page as Page)} />;
       case "about":
         return <About />;
     }

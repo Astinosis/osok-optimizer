@@ -22,6 +22,7 @@ type Page =
   | "maintenance"
   | "processes"
   | "large-files"
+  | "help-desk"
   | "about";
 
 interface SidebarProps {
@@ -39,6 +40,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: "📊" },
+  { id: "help-desk", label: "Help Desk", icon: "🛟" },
   { id: "hardware-health", label: "Hardware Health", icon: "🩺" },
   { id: "schedule", label: "Scheduled Scans", icon: "⏰" },
   { id: "hardening", label: "Security Hardening", icon: "🛡", group: "SECURITY" },

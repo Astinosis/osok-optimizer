@@ -1,0 +1,456 @@
+.helpdesk {
+  max-width: 900px;
+}
+
+/* ── Intro ──────────────────────────────── */
+
+.hd-intro {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+
+.hd-intro p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.hd-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.hd-intro strong {
+  color: var(--text-primary);
+}
+
+.hd-intro-note {
+  padding: 10px 14px;
+  background: rgba(108, 92, 231, 0.08);
+  border-left: 2px solid var(--accent);
+  border-radius: 4px;
+  margin-top: 12px !important;
+}
+
+.hd-intro-note strong {
+  color: var(--accent);
+}
+
+/* ── Flow grid ──────────────────────────── */
+
+.hd-flow-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hd-flow-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.hd-flow-card:hover:not(.disabled-flow) {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.15);
+}
+
+.hd-flow-card.disabled-flow {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hd-flow-icon {
+  font-size: 40px;
+  flex-shrink: 0;
+  width: 56px;
+  text-align: center;
+}
+
+.hd-flow-text h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.hd-flow-text p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hd-flow-text em {
+  color: var(--warning);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hd-footer-note {
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.hd-footer-note strong {
+  color: var(--text-primary);
+}
+
+/* ── Flow internals ─────────────────────── */
+
+.hd-back-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  margin-bottom: 8px;
+}
+
+.hd-back-btn:hover {
+  text-decoration: underline;
+}
+
+.hd-step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 16px;
+}
+
+.hd-step-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.hd-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px 0;
+}
+
+.hd-checklist li {
+  padding: 10px 0 10px 28px;
+  position: relative;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+}
+
+.hd-checklist li:last-child {
+  border-bottom: none;
+}
+
+.hd-checklist li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.hd-checklist strong {
+  color: var(--text-primary);
+}
+
+.hd-step-note {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.hd-primary-btn {
+  padding: 12px 28px;
+  background: var(--accent);
+  border: none;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hd-primary-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.hd-secondary-btn {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hd-secondary-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+/* ── Scanning state ─────────────────────── */
+
+.hd-scanning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 16px;
+}
+
+.hd-scanning p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.hd-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: hd-spin 0.8s linear infinite;
+}
+
+@keyframes hd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Errors ─────────────────────────────── */
+
+.hd-errors {
+  padding: 12px 16px;
+  background: rgba(243, 156, 18, 0.1);
+  border: 1px solid var(--warning);
+  border-radius: 8px;
+  color: var(--warning);
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.hd-errors div {
+  padding: 2px 0;
+}
+
+/* ── Results ────────────────────────────── */
+
+.hd-results-intro {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.hd-rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.hd-rec-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.hd-rec-card.severity-critical {
+  border-left-color: var(--danger);
+  background: linear-gradient(
+    to right,
+    rgba(231, 76, 60, 0.06),
+    transparent 50%
+  );
+}
+
+.hd-rec-card.severity-high {
+  border-left-color: #e67e22;
+}
+
+.hd-rec-card.severity-medium {
+  border-left-color: var(--warning);
+}
+
+.hd-rec-card.severity-low {
+  border-left-color: var(--accent);
+}
+
+.hd-rec-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.hd-rec-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.hd-rec-badge.severity-critical {
+  background: rgba(231, 76, 60, 0.15);
+  color: var(--danger);
+}
+
+.hd-rec-badge.severity-high {
+  background: rgba(230, 126, 34, 0.15);
+  color: #e67e22;
+}
+
+.hd-rec-badge.severity-medium {
+  background: rgba(243, 156, 18, 0.15);
+  color: var(--warning);
+}
+
+.hd-rec-badge.severity-low {
+  background: rgba(108, 92, 231, 0.15);
+  color: var(--accent);
+}
+
+.hd-rec-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.hd-rec-detail {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.hd-rec-btn {
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hd-rec-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.hd-results-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── No issues state ────────────────────── */
+
+.hd-no-issues {
+  background: var(--bg-card);
+  border: 2px solid var(--success);
+  border-radius: 14px;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.hd-no-issues-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--success);
+  color: white;
+  font-size: 32px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.hd-no-issues h3 {
+  font-size: 18px;
+  color: var(--success);
+  margin-bottom: 10px;
+}
+
+.hd-no-issues p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.hd-no-issues ul {
+  text-align: left;
+  max-width: 540px;
+  margin: 0 auto 18px;
+  padding-left: 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.hd-no-issues ul strong {
+  color: var(--text-primary);
+}
