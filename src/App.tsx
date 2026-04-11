@@ -22,6 +22,7 @@ import Maintenance from "./components/Maintenance";
 import ProcessManager from "./components/ProcessManager";
 import LargeFileFinder from "./components/LargeFileFinder";
 import About from "./components/About";
+import UpdateChecker from "./components/UpdateChecker";
 import "./App.css";
 
 type Page =
@@ -117,6 +118,7 @@ function App() {
 
   return (
     <div className="app-layout">
+      <UpdateChecker />
       <Sidebar activePage={activePage} onNavigate={setActivePage} />
       <main className="main-content">{renderPage()}</main>
     </div>

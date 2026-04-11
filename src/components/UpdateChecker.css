@@ -1,0 +1,109 @@
+.update-banner {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(108, 92, 231, 0.22) 0%,
+    rgba(74, 56, 189, 0.12) 100%
+  );
+  border-bottom: 1px solid var(--accent);
+  backdrop-filter: blur(12px);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.update-banner-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.update-banner-text {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.update-banner-text strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.update-progress-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.update-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.2s;
+}
+
+.update-banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.update-banner-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.update-banner-btn.dismiss {
+  color: var(--text-secondary);
+}
+
+.update-banner-btn.dismiss:hover {
+  color: var(--text-primary);
+}
+
+.update-banner-btn.install {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.update-banner-btn.install:hover {
+  background: var(--accent-hover);
+}
